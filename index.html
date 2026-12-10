@@ -271,12 +271,74 @@ table.cmp{border-collapse:collapse;font-size:14px;width:100%;min-width:860px}
 .dst li,.qo button span,.qq,.qe,.cmp td{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
 .katex{position:relative}
 @media(prefers-reduced-motion:reduce){.uc{transition:none}.uc:hover{transform:none}}
+/* 考前必背 */
+.crbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+.crbar .note{flex:1 1 280px}
+#crstar[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.crjump{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.crjump button{font-family:"Space Grotesk","Noto Sans TC",sans-serif;font-size:14px;border:1.5px solid var(--g,var(--line));background:var(--card);border-radius:8px;padding:6px 11px;min-height:36px;cursor:pointer}
+.crjump button:hover{background:var(--soft)}
+.crlane{font-size:15px;color:var(--g);letter-spacing:.08em;margin:36px 0 -6px;font-weight:700}
+.crsec{border-top:5px solid var(--g,var(--ink));padding-top:12px;margin-top:26px;scroll-margin-top:90px}
+.crh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.crh .code{color:var(--g);font-weight:700;font-size:20px}
+.crh h2{margin:0;font-size:22px}
+.crh .crlink{margin-left:auto;font-size:14px;color:var(--mute)}
+.crsec h3{font-size:14px;color:var(--mute);font-weight:700;margin:12px 0 6px;letter-spacing:.04em}
+.crg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 32px;align-items:start}
+.crg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media(max-width:900px){.crg,.crg2{grid-template-columns:minmax(0,1fr)}}
+.crf{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.crf li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.crf li.st{border-left:4px solid var(--g,var(--ink))}
+.crf .eq{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:15px}
+.crf .why{font-size:13px;color:var(--mute);line-height:1.45}
+.crp{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.crp li{line-height:1.55}
+.crw li::marker{color:var(--no)}
+.crst{color:var(--meh);margin-right:3px;font-weight:700}
+.crk{margin:0;display:grid;gap:6px}
+.crk>div{border-left:3px solid var(--line);padding-left:10px}
+.crk>div.st{border-left-color:var(--g,var(--ink))}
+.crk dt{font-weight:700}
+.crk dd{margin:0;color:var(--ink)}
+.crtg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:8px 32px}
+.crsc{overflow-x:auto}
+.crt{border-collapse:collapse;width:100%;font-size:14px}
+.crt th,.crt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+.crt th{font-size:13px;color:var(--mute);font-weight:700}
+.crt tr.st td:first-child{font-weight:700}
+.crstar .crx:not(.st){display:none}
+@media print{
+  :root{color-scheme:light}
+  header.top,footer,.crbar,.crjump,.crlink,.sypill,.sydt,.crumb{display:none!important}
+  body{font-size:9.5pt;line-height:1.4;background:#fff;color:#000}
+  .band{padding:0!important}
+  .crtop .lede{display:none}
+  .crtop h1{font-size:16pt;margin:0 0 4px}
+  .crsec{margin-top:10px;padding-top:4px;border-top-width:3px}
+  .crlane{margin:12px 0 0}
+  .crh h2{font-size:13pt}.crh .code{font-size:13pt}
+  .crg,.crg2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:0 18px}
+  .crtg{grid-template-columns:minmax(0,1fr)}
+  .crsec h3{margin:6px 0 3px;font-size:9pt}
+  .crf{gap:3px}.crf li{padding:2px 6px;border-radius:4px}
+  .crf .eq{overflow:visible;font-size:10pt}.crf .why{font-size:8.5pt}
+  .crt{font-size:8.5pt}.crt th,.crt td{padding:2px 4px}
+  .crsc{overflow:visible}
+  .crf li,.crp li,.crk>div,.crt tr{break-inside:avoid}
+  .crh,.crsec h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{text-decoration:none;color:inherit}
+}
+.crf .katex-display{margin:1px 0;text-align:left}
+.crf .katex-display>.katex{text-align:left}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
 <a class="brand" href="#overview"><b>結構分析學習地圖</b><span>土木技師・材料力學＋結構學</span></a>
-<nav class="tabs" aria-label="主要頁面"><a href="#overview" id="nav-ov">總覽</a><a href="#stats" id="nav-st">考古題統計</a><a href="#decide" id="nav-dc">解題決策</a><a href="#quiz" id="nav-qz">小題目</a><a href="#notes" id="nav-nt">筆記</a></nav>
+<nav class="tabs" aria-label="主要頁面"><a href="#overview" id="nav-ov">總覽</a><a href="#stats" id="nav-st">考古題統計</a><a href="#decide" id="nav-dc">解題決策</a><a href="#quiz" id="nav-qz">小題目</a><a href="#cram" id="nav-cr">考前必背</a><a href="#notes" id="nav-nt">筆記</a></nav>
 <button type="button" class="sypill" id="sypill">☁ 雲端同步</button>
 </div></header>
 <main id="app"><div class="band wrap"><p>載入中…</p></div></main>
@@ -502,7 +564,7 @@ function unit(id){
   const cols=[0,1,2].map(s=>`<div class="col"><h3>${ST[s]}</h3>${u.nodes.filter(n=>n.s===s).map(n=>{const st=P[n.id];return `<a class="nd" href="#n-${n.id}" style="${st?`--st:var(--${st})`:""}"><span class="t">${esc(n.t)}<br><span class="c code">${n.id}${st?"・"+SL[st]:""}</span>${N[n.id]?'<span class="nt" title="有筆記">✎ 筆記</span>':""}</span>${n.q.length?`<span class="badge">考 ${n.q.length}</span>`:""}</a>`}).join("")}</div>`).join("");
   const rel=Q.filter(q=>q.also.includes(u.id)),uq=QI.filter(x=>NM[x.n].u===u);
   app.innerHTML=`<section class="band wrap uhead" style="--g:${gv(u.g)}"><div class="crumb"><a href="#overview">總覽</a><span>›</span><span>${lane(u.g)}</span></div>
-  <h1><span class="code" style="color:var(--g)">${u.id}</span> ${esc(u.n)}</h1><p class="lede">${esc(u.intro)}</p>
+  <h1><span class="code" style="color:var(--g)">${u.id}</span> ${esc(u.n)}</h1><p class="lede">${esc(u.intro)}</p><p><a class="tag" href="#cram-${u.id}">★ 本單元考前必背 →</a></p>
   <div class="stats3"><div><b>${u.qs.length}</b>題（10 年）</div><div><b>${okN(uq)} / ${uq.length}</b>小題目答對</div><div><b>${u.pts}</b>分</div><div><b>${(u.pts/TOT*100).toFixed(1)}%</b>占比</div><div><b>${cnt(u.nodes).ok}/${u.nodes.length}</b>懂了</div><div><b style="font-size:16px;line-height:1.9">${yrs.length?yrs.join("、"):"未單獨出題"}</b>出現年份</div></div>
   <div class="tip">${esc(u.tip)}</div></section>
   <section class="band wrap" style="--g:${gv(u.g)};padding-top:0"><h2>概念流程</h2><div class="flow">${cols}</div></section>
@@ -782,14 +844,47 @@ function decide(){
     ${r.alt?`<p class="note">也可以：${MT[r.alt].n}（<a href="#n-${MT[r.alt].node}">${MT[r.alt].node}</a>）</p>`:""}`};
   form();rec()}
 
+const CR={"g": {"title": "結構分析", "intro": "考前最後翻的那幾頁：每個單元的必背公式、係數表、觀念與易錯點。★ 是一定要背的，按「只看 ★」就是最後十分鐘版。每段右上角可以跳回單元頁看完整說明。", "gen": [{"h": "動筆前 30 秒", "p": ["*先看有沒有「指定解法」：109 年起幾乎每份都有，用別的方法不計分。", "*數靜不定度 $n$（力法未知數）與節點自由度 $k$（位移法未知數），沒指定時用少的那個。", "*看對稱：對稱結構先拆成對稱＋反對稱，取半結構。", "看有沒有沉陷、溫度、製作誤差、彈簧：這些只改諧合方程式右邊，或多一項固端彎矩。"]}, {"h": "符號規約（混用最常扣分）", "p": ["*傾角變位法、彎矩分配法、矩陣法：桿端彎矩與節點轉角一律「順時針為正」，固端彎矩左端多為負、右端為正。", "*畫 V、M 圖時改用梁的規約：使梁段順時針轉的剪力為正，下緣受拉（凹向上）的彎矩為正。最後答案要說明用哪一種。", "應力拉為正、壓為負；莫爾圓上剪應力的畫法要跟課本同一套，轉角在圓上是 $2\\theta$。"]}], "tables": [{"h": "圖乘法乘積表 $\\int_0^L m\\,M\\,dx$（長度 $L$ 的同一段）", "cols": ["$m$ 的形狀", "$M$ 的形狀", "結果"], "rows": [["*矩形 $a$", "矩形 $b$", "$abL$"], ["*矩形 $a$", "三角形 $b$", "$\\tfrac12abL$"], ["*三角形 $a$", "三角形 $b$（同側最大）", "$\\tfrac13abL$"], ["*三角形 $a$", "三角形 $b$（反側最大）", "$\\tfrac16abL$"], ["矩形 $a$", "拋物線 $b$（簡支均布，中央最大）", "$\\tfrac23abL$"], ["三角形 $a$", "拋物線 $b$（簡支均布，中央最大）", "$\\tfrac13abL$"], ["*梯形 $a_1\\to a_2$", "梯形 $b_1\\to b_2$", "$\\tfrac L6\\left[a_1(2b_1+b_2)+a_2(b_1+2b_2)\\right]$"]], "note": "通用法：$M$ 圖面積 × $M$ 圖形心位置的 $m$ 值（$m$ 必須是直線）。最後再除以 $EI$。"}, {"h": "梁的基本變位（疊加法、柔度係數都靠它）", "cols": ["情況", "最大撓度", "轉角", "最大彎矩"], "rows": [["*簡支梁・均布 $w$", "$\\dfrac{5wL^4}{384EI}$", "$\\theta_{\\text{端}}=\\dfrac{wL^3}{24EI}$", "$\\dfrac{wL^2}{8}$"], ["*簡支梁・中央集中 $P$", "$\\dfrac{PL^3}{48EI}$", "$\\theta_{\\text{端}}=\\dfrac{PL^2}{16EI}$", "$\\dfrac{PL}{4}$"], ["簡支梁・任意位置 $P$（$a+b=L$）", "—", "—", "$\\dfrac{Pab}{L}$"], ["簡支梁・A 端彎矩 $M_0$", "—", "$\\theta_A=\\dfrac{M_0L}{3EI},\\ \\theta_B=\\dfrac{M_0L}{6EI}$", "$M_0$"], ["*懸臂梁・端點 $P$", "$\\dfrac{PL^3}{3EI}$", "$\\dfrac{PL^2}{2EI}$", "$PL$"], ["*懸臂梁・均布 $w$", "$\\dfrac{wL^4}{8EI}$", "$\\dfrac{wL^3}{6EI}$", "$\\dfrac{wL^2}{2}$"], ["懸臂梁・端點彎矩 $M_0$", "$\\dfrac{M_0L^2}{2EI}$", "$\\dfrac{M_0L}{EI}$", "$M_0$"]], "note": ""}, {"h": "固端彎矩 FEM（順時針為正：左端負、右端正）", "cols": ["載重", "$FEM_{AB}$", "$FEM_{BA}$"], "rows": [["*均布 $w$", "$-\\dfrac{wL^2}{12}$", "$+\\dfrac{wL^2}{12}$"], ["*中央集中 $P$", "$-\\dfrac{PL}{8}$", "$+\\dfrac{PL}{8}$"], ["*任意位置 $P$（距 A 為 $a$）", "$-\\dfrac{Pab^2}{L^2}$", "$+\\dfrac{Pa^2b}{L^2}$"], ["三角形（A 端 0、B 端 $w$）", "$-\\dfrac{wL^2}{30}$", "$+\\dfrac{wL^2}{20}$"], ["*兩端相對側移 $\\Delta$（弦線順時針轉）", "$-\\dfrac{6EI\\Delta}{L^2}$", "$-\\dfrac{6EI\\Delta}{L^2}$"], ["B 端為鉸・均布 $w$", "$-\\dfrac{wL^2}{8}$", "0"], ["B 端為鉸・中央集中 $P$", "$-\\dfrac{3PL}{16}$", "0"], ["B 端為鉸・側移 $\\Delta$", "$-\\dfrac{3EI\\Delta}{L^2}$", "0"]], "note": "遠端為鉸的修正：$M_{AB}^{F}=FEM_{AB}-\\tfrac12FEM_{BA}$。"}, {"h": "斷面性質", "cols": ["斷面", "形心軸慣性矩", "其他"], "rows": [["*矩形 $b\\times h$", "$\\dfrac{bh^3}{12}$", "$S=\\dfrac{bh^2}{6}$，中性軸 $Q=\\dfrac{bh^2}{8}$，$\\tau_{max}=\\dfrac{3V}{2A}$"], ["*實心圓 $d$", "$\\dfrac{\\pi d^4}{64}$", "$J=\\dfrac{\\pi d^4}{32}$，$\\tau_{max}=\\dfrac{4V}{3A}$（彎曲剪應力）"], ["三角形 底 $b$ 高 $h$", "$\\dfrac{bh^3}{36}$", "形心距底 $h/3$"], ["薄壁圓管 半徑 $r$ 厚 $t$", "$\\pi r^3t$", "$J=2\\pi r^3t$，$\\tau_{max}=\\dfrac{2V}{A}$"]], "note": "平行軸：$I=\\bar I+Ad^2$；迴轉半徑 $r=\\sqrt{I/A}$。"}]}, "u": [{"u": "M1", "f": [["\\sigma_{x'}=\\frac{\\sigma_x+\\sigma_y}{2}+\\frac{\\sigma_x-\\sigma_y}{2}\\cos2\\theta+\\tau_{xy}\\sin2\\theta", "*應力轉換（θ 逆時針為正）"], ["\\tau_{x'y'}=-\\frac{\\sigma_x-\\sigma_y}{2}\\sin2\\theta+\\tau_{xy}\\cos2\\theta", "*剪應力轉換"], ["\\sigma_{1,2}=\\frac{\\sigma_x+\\sigma_y}{2}\\pm R,\\quad R=\\sqrt{\\Big(\\frac{\\sigma_x-\\sigma_y}{2}\\Big)^2+\\tau_{xy}^2}", "*主應力；R＝莫爾圓半徑＝面內最大剪應力"], ["\\tan2\\theta_p=\\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}", "*主平面方向"], ["\\tau_{abs}=\\frac{\\sigma_{max}-\\sigma_{min}}{2}", "*三個主應力（平面應力時含 0）取最大減最小"], ["G=\\frac{E}{2(1+\\nu)},\\qquad e=\\frac{1-2\\nu}{E}(\\sigma_x+\\sigma_y+\\sigma_z)", "材料常數關係、體積應變"], ["\\varepsilon_x=\\frac{1}{E}\\big[\\sigma_x-\\nu(\\sigma_y+\\sigma_z)\\big]+\\alpha\\Delta T,\\qquad \\gamma_{xy}=\\frac{\\tau_{xy}}{G}", "*廣義虎克定律"], ["\\sigma_x=\\frac{E}{1-\\nu^2}(\\varepsilon_x+\\nu\\varepsilon_y),\\qquad \\sigma_y=\\frac{E}{1-\\nu^2}(\\varepsilon_y+\\nu\\varepsilon_x)", "平面應力下由應變反求應力"], ["\\varepsilon_x=\\varepsilon_a,\\quad \\varepsilon_y=\\varepsilon_c,\\quad \\gamma_{xy}=2\\varepsilon_b-(\\varepsilon_a+\\varepsilon_c)", "*0°、45°、90° 應變花"], ["\\varepsilon_x=\\varepsilon_a,\\quad \\varepsilon_y=\\tfrac13\\big[2(\\varepsilon_b+\\varepsilon_c)-\\varepsilon_a\\big],\\quad \\gamma_{xy}=\\tfrac{2}{\\sqrt3}(\\varepsilon_b-\\varepsilon_c)", "0°、60°、120° 應變花"], ["\\sigma^3-I_1\\sigma^2+I_2\\sigma-I_3=0", "三維主應力：I1＝σx＋σy＋σz，I3＝det[σ]"]], "p": ["*莫爾圓：圓心 $\\frac{\\sigma_x+\\sigma_y}{2}$、半徑 $R$；實體轉 θ，圓上轉 2θ。", "*主平面上剪應力為 0；最大剪應力面與主平面夾 45°，該面上的正應力等於平均應力。", "$\\sigma_{x'}+\\sigma_{y'}=\\sigma_x+\\sigma_y$（不變量），算完拿來驗算。", "三維應力若某軸沒有剪應力，該軸正應力直接是一個主應力，其餘降成平面問題。", "E、G、ν 三個只有兩個獨立。"], "t": ["*應變轉換公式裡是 $\\gamma_{xy}/2$，不是 $\\gamma_{xy}$。", "*平面應力的第三主應力是 0，求絕對最大剪應力時要算進去（兩個主應力同號時特別容易漏）。", "平面應力時 $\\varepsilon_z=-\\frac{\\nu}{E}(\\sigma_x+\\sigma_y)\\neq0$。"]}, {"u": "M2", "f": [["\\delta=\\frac{NL}{EA},\\qquad \\delta=\\sum\\frac{N_iL_i}{E_iA_i}", "*軸向變形，分段相加"], ["\\delta_{\\text{自重}}=\\frac{\\gamma L^2}{2E}=\\frac{WL}{2EA}", "等斷面桿自重伸長（W 為總重）"], ["R_A=\\frac{Pb}{L},\\qquad R_B=\\frac{Pa}{L}", "*兩端固定均勻桿，距 A 端 a 處受 P"], ["\\delta_T=\\alpha\\Delta TL,\\qquad \\sigma=-E\\alpha\\Delta T", "*自由溫度變形；兩端完全束制的溫度應力（與長度無關）"], ["\\frac{NL}{EA}+\\alpha\\Delta TL=\\delta_{\\text{允許}}", "部分束制或有間隙"], ["P_i=P\\frac{E_iA_i}{\\sum EA},\\qquad \\bar x=\\frac{\\sum E_iA_ix_i}{\\sum E_iA_i}", "*複合桿載重依 EA 分配；只生均勻軸力的載重位置"], ["k=\\frac{EA}{L},\\qquad \\frac1{k_{\\text{串}}}=\\sum\\frac1{k_i},\\qquad k_{\\text{並}}=\\sum k_i", "桿件當彈簧；串聯力同、並聯變形同"], ["U=\\frac{N^2L}{2EA}=\\tfrac12P\\delta", "應變能（漸增載重）"]], "p": ["*靜不定三步：平衡 → 諧合（變形一致）→ $\\delta=NL/EA$ 把變形換成力。", "*間隙題第一步：先算自由變形，和間隙 Δ 比較，判斷會不會閉合。閉合後的諧合條件是「變形 − Δ」。", "剛性梁由多根桿撐住：各桿伸長量依到轉動點的距離成比例。", "溫度＋間隙：先算自由溫度伸長是否大於間隙，再決定有沒有應力。"], "t": ["*功：漸增載重是 $\\tfrac12P\\delta$；力在位移發生前已滿載是 $P\\delta$；有轉折（間隙閉合）要算力–位移圖面積（105-1）。", "拉壓正負號：桿力先一律假設受拉，算出負值即受壓。"]}, {"u": "M3", "f": [["\\tau=\\frac{T\\rho}{J},\\qquad \\tau_{max}=\\frac{Tr}{J}=\\frac{16T}{\\pi d^3}", "*圓軸扭轉（實心）"], ["J=\\frac{\\pi d^4}{32},\\qquad J=\\frac{\\pi(d_o^4-d_i^4)}{32}", "*實心、空心"], ["\\phi=\\frac{TL}{GJ},\\qquad \\phi=\\sum\\frac{T_iL_i}{G_iJ_i}", "*扭轉角"], ["T_i=T\\frac{G_iJ_i}{\\sum GJ}", "*複合軸：扭轉角相同、扭矩依 GJ 分配"], ["T_A=\\frac{Tb}{L},\\qquad T_B=\\frac{Ta}{L}", "兩端固定軸，距 A 端 a 處受 T（同軸力桿）"], ["P=T\\omega=2\\pi fT", "*功率（W）＝扭矩（N·m）× 角速度（rad/s）；f 為每秒轉數；1 hp ≈ 746 W"], ["q=\\tau t=\\frac{T}{2A_m},\\qquad \\phi=\\frac{TL}{4A_m^2G}\\oint\\frac{ds}{t}", "封閉薄壁管：A_m 是壁厚中心線圍的面積"], ["U=\\frac{T^2L}{2GJ}", "扭轉應變能"]], "p": ["剪應力沿半徑線性分布，外緣最大、圓心為 0。", "*複合軸：兩種材料各用自己的容許剪應力算一次 T，再加扭轉角限制，取最小（114-1 由銅管控制）。", "薄壁管最大剪應力在壁最薄處（q 為常數）。"], "t": ["*rpm 要先換成 Hz（÷60）或 rad/s（×2π/60）。", "複合軸的 $\\tau=T_i\\rho/J_i$ 要用各材料自己分到的 $T_i$ 與自己的 $J_i$。"]}, {"u": "M4", "f": [["\\frac{dV}{dx}=-w,\\qquad \\frac{dM}{dx}=V", "*w 向下為正"], ["M_B-M_A=\\int_A^BV\\,dx", "彎矩變化＝剪力圖面積"], ["w=0\\to V\\ \\text{常數}\\text{、}M\\ \\text{一次};\\ \\ w\\ \\text{均布}\\to V\\ \\text{一次}\\text{、}M\\ \\text{二次};\\ \\ w\\ \\text{線性}\\to V\\ \\text{二次}\\text{、}M\\ \\text{三次}", "*曲線次數"], ["W=\\tfrac12w_0L\\ \\text{作用在距大端}\\ L/3", "三角形分布載重合力"], ["x_0=\\frac{L}{\\sqrt3},\\qquad M_{max}=\\frac{w_0L^2}{9\\sqrt3}", "簡支梁三角形載重（由零端量起）"], ["V(x_0)=0\\ \\Rightarrow\\ M_{max}=M(x_0)", "*彎矩極值在剪力為零處"]], "p": ["集中力 → V 圖跳一格；集中彎矩 → M 圖跳一格。", "*最大彎矩可能在 V＝0 處、集中載重處、或外伸端支承處，三個都要看。", "內鉸處 M＝0：先解被撐起來的附屬段，鉸接力再加到主段。", "支承反力數：滾支 1、鉸支 2、固定端 3。"], "t": ["分布載重求合力後，切斷面時只能用切點一側的那一部分載重。"]}, {"u": "M5", "f": [["\\sigma=-\\frac{My}{I},\\qquad \\sigma_{max}=\\frac{M}{S},\\quad S=\\frac{I}{c}", "*彎曲正應力（y 向上為正）"], ["\\tau=\\frac{VQ}{Ib},\\qquad q=\\frac{VQ}{I}", "*彎曲剪應力、剪力流（Q 為切點以外面積對中性軸一次矩）"], ["s=\\frac{F_{\\text{釘}}}{q}", "組合梁釘距（一顆釘可承受 F）"], ["\\sigma=\\frac{N}{A}\\pm\\frac{My}{I},\\qquad M=Pe", "*軸力＋彎矩疊加（偏心軸力）"], ["e\\le\\frac{h}{6}\\ (\\text{矩形}),\\qquad e\\le\\frac{d}{8}\\ (\\text{實心圓})", "*斷面核心：不生張應力"], ["\\sigma_x=\\frac{M_yz}{I_y}-\\frac{M_zy}{I_z}", "*非對稱彎曲（y、z 為形心主軸）"], ["\\tan\\beta=\\frac{I_z}{I_y}\\tan\\theta", "中性軸角度（θ 為彎矩向量與 z 軸夾角）"], ["\\tan2\\theta_p=-\\frac{2I_{yz}}{I_y-I_z}", "不對稱斷面先求主軸"], ["q(s)=\\frac{VQ(s)}{I},\\qquad V\\,e=\\sum F_id_i", "剪力中心：剪力流合力對某點取力矩"], ["e=\\frac{3b^2}{h+6b}", "*等厚槽形斷面剪力中心（由腹板中心線量起；b 翼寬、h 腹高）"], ["EI\\frac{d^2v}{dx^2}=M", "撓曲線微分方程（積兩次）"]], "p": ["占 16%，第二大單元：組合應力 4 題、剪力中心 2 題、非對稱彎曲 1 題。", "*剪力中心：有對稱軸時在對稱軸上；角形斷面在兩肢交點；T 形在翼腹交點。", "由兩點應變反求偏心載重：先 $\\sigma=E\\varepsilon$，再列兩條 $\\sigma=N/A\\pm My/I$ 聯立。", "斜梁：把載重拆成沿梁軸（軸力）與垂直梁軸（彎矩）兩個分量。"], "t": ["*不對稱斷面（T 形）上下緣 c 不同，最大拉、最大壓要各算一次。", "外伸梁正、負彎矩處都要檢核（拉壓側會對調）。", "非對稱彎曲時中性軸不再與彎矩向量同方向。"]}, {"u": "M6", "f": [["P_{cr}=\\frac{\\pi^2EI}{(KL)^2}", "*歐拉公式（取較小的 I，或兩方向各算取小）"], ["K=1\\ (\\text{鉸-鉸}),\\ 2\\ (\\text{固-自由}),\\ 0.7\\ (\\text{固-鉸}),\\ 0.5\\ (\\text{固-固})", "*有效長度係數"], ["\\sigma_{cr}=\\frac{\\pi^2E}{(KL/r)^2},\\qquad r=\\sqrt{I/A}", "臨界應力、迴轉半徑"], ["C_c=\\sqrt{\\frac{2\\pi^2E}{F_y}}", "KL/r ≥ Cc 才是彈性挫屈（歐拉適用，112-2）"], ["P_{cr}=kL\\ (\\text{頂端線彈簧}),\\qquad P_{cr}=\\frac{k_\\theta}{L}\\ (\\text{底部旋轉彈簧})", "*剛性桿＋彈簧"], ["\\det[K-PG]=0", "多自由度：微擾動平衡、行列式為零取最小 P"], ["N_i(P)=P_{cr,i}\\ \\Rightarrow\\ P_{max}=\\min_iP_i", "*結構中各壓桿各自反算，取最小"]], "p": ["三種題型輪流出：剛性桿彈簧系統（107）、剛性梁＋多支柱（109）、桁架壓桿（112）。", "微擾動法：給小角度 θ（$\\sin\\theta\\approx\\theta$），在變形後的位置寫平衡。", "剛性梁兩柱：一柱先挫屈後仍可繼續加載，直到第二柱也挫屈（109-3 逐步挫屈）。"], "t": ["*兩方向支承條件不同時，兩方向的 KL/r 都要算，取大者控制。", "歐拉公式只在 σcr 低於比例限度時成立；短柱先降伏。"]}, {"u": "S1", "f": [["n=r-(3+c)", "*梁（r 反力、c 條件方程數）"], ["n=(3m+r)-(3j+c)", "剛架（m 構件、j 節點）"], ["n=(m+r)-2j", "*桁架"]], "p": ["n＜0 不穩定；n＝0 且幾何穩定為靜定；n＞0 為靜不定。", "*數目夠不代表穩定：反力全平行或全交於一點、三鉸共線、可變形四邊形都不穩定。", "封閉框一個＝3 度靜不定；每個內鉸減 1（連 m 根桿的鉸減 m−1）。", "*選贅餘力：基本結構要穩定、靜定，盡量保留對稱、讓 M 圖簡單。"], "t": ["10 年沒有單獨出題，練到 30 秒內判斷即可。"]}, {"u": "S2", "f": [["\\sum F_x=0,\\ \\sum F_y=0,\\ \\sum M_O=0", "對兩未知力交點取力矩，一次解一個"], ["H=\\frac{M^0_C}{f}", "*三鉸拱（支承同高）：同跨簡支梁在頂鉸的彎矩 ÷ 拱高"], ["H\\,y(x)=M^0(x)", "*纜索定理：垂距 × 水平拉力＝同跨簡支梁彎矩"], ["H=\\frac{wL^2}{8f},\\qquad y=\\frac{4f\\,x(L-x)}{L^2}", "*均布載重：拋物線纜索"], ["T=\\sqrt{H^2+V^2},\\qquad T_{max}=\\sqrt{H^2+\\big(\\tfrac{wL}{2}\\big)^2}", "拉力；最大在斜率最大處（支承）"]], "p": ["*零桿：無載重節點只有兩根不共線桿 → 兩根都是零桿；三根桿兩根共線 → 第三根是零桿。", "*斷面法：切最多三根未知桿，對另兩根延長線交點取力矩。", "只受拉的 X 斜撐：先假設一根作用，算出受壓就改由另一根承受（109-4）。", "懸索橋：主纜拋物線 ⇔ 吊索力均勻，可直接用 ΣFy、ΣM、鉸處 M＝0 解（107-3）。", "鉸接梁、組合結構：先解附屬部分；桿件只有軸力、梁有彎矩，分開畫自由體。"], "t": ["桁架桿力一律先假設受拉。"]}, {"u": "S3", "f": [["R_A(x)=1-\\frac{x}{L}", "*簡支梁反力影響線"], ["V_C=-\\frac{x}{L}\\ (x<a),\\qquad V_C=1-\\frac{x}{L}\\ (x>a)", "C 點剪力（C 距左端 a）：在 C 處跳 1"], ["M_C\\ \\text{峰值}=\\frac{ab}{L}\\ (\\text{在}\\ C)", "*C 點彎矩影響線為三角形"], ["F=\\sum P_iy_i,\\qquad F=w\\int y\\,dx", "集中載重組；均布載重＝w × 影響線面積"]], "p": ["影響線 ≠ 彎矩圖：橫軸是單位載重位置，縱軸是一個固定量。", "*Müller-Breslau：拿掉對應約束，沿正方向給單位位移，變形形狀就是影響線。", "*靜定結構的影響線全是直線段；靜不定才是曲線。", "桁架：載重經縱橫梁傳到節點，兩節點之間是直線；斷面法分「載重在切面左／右」各寫一次。", "均布活載重求最大正效應：只鋪滿影響線的正值區。", "含內鉸：影響線在鉸處轉折，用鉸處 M＝0 求轉折點值（106-1、108-2）。"], "t": ["3 題都要求「繪出」影響線：關鍵點數值要標在圖上。"]}, {"u": "S4", "f": [["\\frac1\\rho=\\frac{M}{EI}", "曲率；M/EI 圖是各法共同起點"], ["\\theta_{B/A}=\\int_A^B\\frac{M}{EI}dx,\\qquad t_{B/A}=\\int_A^B\\frac{M}{EI}\\bar x_B\\,dx", "彎矩面積法兩定理"], ["\\theta=\\bar V,\\qquad v=\\bar M", "共軛梁：固定端↔自由端、內鉸↔內支承"], ["\\Delta=\\int\\frac{mM}{EI}dx+\\sum\\frac{nNL}{EA}", "*單位載重法（求哪點就在哪點加單位力）"], ["\\Delta_i=\\frac{\\partial U}{\\partial P_i},\\qquad \\Delta=\\int M\\frac{\\partial M}{\\partial P}\\frac{dx}{EI}", "*卡氏第二定理（沒外力先加虛擬 Q，微分後令 Q＝0）"], ["U=\\int\\frac{M^2}{2EI}dx+\\sum\\frac{N^2L}{2EA},\\qquad \\tfrac12P\\Delta=U", "*應變能；單一載重時用功能原理求位移"], ["\\Delta=\\int m\\,\\frac{\\alpha(T_b-T_t)}{h}dx,\\qquad \\Delta=\\sum n\\,\\alpha\\Delta T\\,L", "溫度：梁上下溫差、桁架均勻溫變"], ["\\Delta=-\\sum r_ic_i,\\qquad \\Delta=\\sum n\\,e", "支承沉陷 c、製作誤差 e"]], "p": ["單位載重法與卡氏定理是主力；應變能常和位移同題出現。", "*圖乘法查上方乘積表；$m$ 必須是直線段才能用「面積 × 形心值」。", "馬克斯威爾互易：$f_{ij}=f_{ji}$。", "梁＋軸力桿組合結構：$\\int mM/EI$ 加上 $\\sum nNL/EA$ 兩部分（111-4）。"], "t": ["*剛架畫單位力 m 圖時，每一段都要重新取自由體，不能沿用別段形狀（110-3 高點漏項）。", "*M 與 m 的正負號要用同一套（同側受拉相乘為正）。"]}, {"u": "S5", "f": [["\\Delta_{10}+f_{11}X_1=0,\\qquad [f]\\{X\\}=\\{\\Delta\\}-\\{\\Delta_0\\}", "*諧合變位法（力法）"], ["f_{ij}=\\int\\frac{m_im_j}{EI}dx,\\qquad f_{ij}=f_{ji}", "柔度係數"], ["\\Delta_{10}+f_{11}X_1=-\\frac{X_1}{k}", "*贅餘力取彈簧力（彈簧支承）"], ["\\Delta_{1T}+f_{11}X_1=\\Delta_{\\text{給定}}", "溫度、沉陷：右邊不再是 0"], ["M_{AB}=\\frac{2EI}{L}(2\\theta_A+\\theta_B-3\\psi)+FEM_{AB}", "*傾角變位公式（順時針為正，ψ＝Δ/L）"], ["M_{AB}=\\frac{3EI}{L}(\\theta_A-\\psi)+FEM_{AB}-\\tfrac12FEM_{BA}", "*B 端為鉸的修正式"], ["\\sum M_{\\text{節點}}=0,\\qquad \\sum_i\\frac{M_{i,\\text{頂}}+M_{i,\\text{底}}}{h_i}+P=0", "*節點平衡；有側移時加層剪力方程（P 向右、柱上無橫載）"], ["K=\\frac{4EI}{L}\\ (\\text{遠端固定}),\\quad \\frac{3EI}{L}\\ (\\text{遠端鉸})", "*彎矩分配：桿端勁度"], ["DF_i=\\frac{K_i}{\\sum K},\\qquad COF=\\tfrac12\\ (\\text{固定}),\\ 0\\ (\\text{鉸})", "*分配係數、傳遞係數"], ["K=\\frac{2EI}{L}\\ (\\text{對稱}),\\qquad K=\\frac{6EI}{L}\\ (\\text{反對稱})", "跨過對稱軸的桿，在半結構中的修正勁度"]], "p": ["占 30.5%、10 年中 8 年出現：傾角變位 7 題最多、諧合變位 4 題，彎矩分配、矩陣各 1。", "*四種方法都要會：112～114 年幾乎每份都有指定解法。", "*對稱載重：對稱軸上轉角 0、水平位移 0（半結構該點用滑動支承）。", "*反對稱載重：對稱軸上彎矩 0、垂直位移 0（半結構該點用滾支承）。", "斜柱剛架：用瞬心法找各桿 ψ 的比例（112-4）。", "有側移的彎矩分配：先加假想支承做無側移分配，再做側移修正疊加（108-4）。", "含內鉸：鉸處 M＝0 多一條方程。"], "t": ["固端彎矩正負號：均布載重左端 $-wL^2/12$、右端 $+wL^2/12$（順時針為正）。", "彈簧支承的諧合方程右邊是 $-X/k$（方向依假設的正向）。", "最後畫 V、M 圖時要把順時針規約換回梁的規約。"]}, {"u": "S6", "f": [["k=\\frac{EI}{L^3}\\begin{bmatrix}12&6L&-12&6L\\\\6L&4L^2&-6L&2L^2\\\\-12&-6L&12&-6L\\\\6L&2L^2&-6L&4L^2\\end{bmatrix}", "*梁元素（v1, θ1, v2, θ2）"], ["k=\\frac{EA}{L}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}", "桁架元素（局部）"], ["K_e=\\frac{EA}{L}\\begin{bmatrix}c^2&cs&-c^2&-cs\\\\cs&s^2&-cs&-s^2\\\\-c^2&-cs&c^2&cs\\\\-cs&-s^2&cs&s^2\\end{bmatrix}", "*桁架元素（整體，c＝cosθ、s＝sinθ）"], ["\\{P\\}-\\{P_f\\}=[K]\\{d\\},\\qquad \\{f\\}=[k]\\{d_e\\}+\\{f_{\\text{固端}}\\}", "*求節點位移；桿端力"], ["K_e=T^{\\mathsf T}k\\,T", "座標轉換"]], "p": ["*等效節點載重＝固端力反號。", "依自由度編號把各桿係數疊加到整體矩陣，受約束的自由度直接刪掉。", "忽略軸向變形可以減少自由度；手算規模通常 2～3 個自由度。", "109-2 寫法：[a]、[k]、[K]＝[a]ᵀ[k][a]。"], "t": ["*桿端彎矩的正負號（順時針／逆時針）與題目定義對齊再代數。"]}]};
+/* ===== 考前必背（資料 CR 由 addcram.py 帶入） ===== */
+const CRK=KEY+"-cram-star";
+let crStar=(()=>{try{return localStorage.getItem(CRK)==="1"}catch(e){return false}})();
+const crS=s=>typeof s==="string"&&s[0]==="*",crT=s=>crS(s)?s.slice(1):s;
+const crStarB=on=>on?'<b class="crst" aria-label="必背">★</b>':"";
+function crW(id){let pts=0;const ys=new Set();for(const q of Q){const ps=q.parts||[[q.u,q.pts]];for(const [u,p] of ps)if(u===id&&p){pts+=p;ys.add(q.y)}}
+  return pts?`${String(Math.round(pts)/10)}%・${ys.size}/10 年`:"10 年未單獨出題"}
+function crList(a,cls){return a&&a.length?`<ul class="${cls}">${a.map(s=>`<li class="crx${crS(s)?" st":""}">${crStarB(crS(s))}${inmd(crT(s))}</li>`).join("")}</ul>`:""}
+function crTable(t){return `<div class="crtw"><h3>${inmd(t.h)}</h3><div class="crsc"><table class="crt"><thead><tr>${t.cols.map(c=>`<th>${inmd(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr class="crx${crS(r[0])?" st":""}">${r.map((c,i)=>`<td>${i===0?crStarB(crS(c)):""}${inmd(i===0?crT(c):c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${t.note?`<p class="note">${inmd(t.note)}</p>`:""}</div>`}
+function crUnit(x){const u=UM[x.u];if(!u)return "";
+  const f=x.f.length?`<h3>公式</h3><ul class="crf">${x.f.map(f=>`<li class="crx${crS(f[1])?" st":""}"><div class="eq">${tex(f[0],true)}</div>${crT(f[1])||crS(f[1])?`<div class="why">${crStarB(crS(f[1]))}${inmd(crT(f[1]))}</div>`:""}</li>`).join("")}</ul>`:"";
+  const kw=x.kw&&x.kw.length?`<h3>問答關鍵字</h3><dl class="crk">${x.kw.map(k=>`<div class="crx${crS(k[0])?" st":""}"><dt>${crStarB(crS(k[0]))}${inmd(crT(k[0]))}</dt><dd>${inmd(k[1])}</dd></div>`).join("")}</dl>`:"";
+  return `<section class="crsec" id="cr-${u.id}" style="--g:${gv(u.g)}"><div class="crh"><span class="code">${u.id}</span><h2>${esc(u.n)}</h2><span class="note">${crW(u.id)}</span><a class="crlink" href="#u-${u.id}">單元頁 →</a></div>
+  <div class="crg"><div>${f}</div><div>${x.p&&x.p.length?"<h3>必背觀念與數字</h3>"+crList(x.p,"crp"):""}${x.t&&x.t.length?"<h3>易錯</h3>"+crList(x.t,"crp crw"):""}${kw}</div></div></section>`}
+function cram(jump){
+  const g=CR.g;let lastG=null;
+  const nStar=CR.u.reduce((s,x)=>s+x.f.filter(f=>crS(f[1])).length+(x.p||[]).filter(crS).length+(x.t||[]).filter(crS).length+(x.kw||[]).filter(k=>crS(k[0])).length,0)+g.gen.reduce((s,b)=>s+b.p.filter(crS).length,0)+g.tables.reduce((s,t)=>s+t.rows.filter(r=>crS(r[0])).length,0);
+  const units=CR.u.map(x=>{const u=UM[x.u];if(!u)return "";const h=u.g!==lastG?`<h2 class="crlane" style="--g:${gv(u.g)}">${esc(lane(u.g))}</h2>`:"";lastG=u.g;return h+crUnit(x)}).join("");
+  app.innerHTML=`<section class="band wrap crtop"><div class="crumb"><a href="#overview">總覽</a><span>›</span><span>考前必背</span></div><h1>${esc(g.title)}・考前必背</h1><p class="lede">${esc(g.intro)}</p>
+  <div class="crbar"><button type="button" class="sbtn" id="crstar" aria-pressed="${crStar}">${crStar?"顯示全部":"只看 ★（"+nStar+" 項）"}</button><button type="button" class="sbtn" id="crprint">列印／存成 PDF</button>
+  <span class="note">列印時只會印出這一頁，版面自動改成雙欄；開著「只看 ★」再列印就是精簡版。按了沒反應時（例如在 claude.ai 預覽裡），請改用網頁版或 D: 的 html 列印。</span></div>
+  <nav class="crjump" aria-label="跳到單元"><button type="button" data-j="cr-gen">通用</button><button type="button" data-j="cr-tbl">速查表</button>${CR.u.map(x=>`<button type="button" data-j="cr-${x.u}" style="--g:${gv(UM[x.u].g)}">${x.u}</button>`).join("")}</nav></section>
+  <div id="crw" class="band wrap${crStar?" crstar":""}" style="padding-top:0">
+  <section class="crsec" id="cr-gen"><div class="crh"><h2>通用：每題都會用到</h2></div><div class="crg2">${g.gen.map(b=>`<div><h3>${esc(b.h)}</h3>${crList(b.p,"crp")}</div>`).join("")}</div></section>
+  <section class="crsec" id="cr-tbl"><div class="crh"><h2>速查表</h2></div><div class="crtg">${g.tables.map(crTable).join("")}</div></section>
+  ${units}</div>`;
+  document.getElementById("crstar").onclick=e=>{crStar=!crStar;try{localStorage.setItem(CRK,crStar?"1":"0")}catch(_){}
+    document.getElementById("crw").classList.toggle("crstar",crStar);e.target.setAttribute("aria-pressed",crStar);e.target.textContent=crStar?"顯示全部":"只看 ★（"+nStar+" 項）"};
+  document.getElementById("crprint").onclick=()=>{try{window.print()}catch(_){}};
+  app.querySelectorAll(".crjump button").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.j);t&&t.scrollIntoView({behavior:"smooth",block:"start"})});
+  if(jump)setTimeout(()=>{const t=document.getElementById("cr-"+jump);t&&t.scrollIntoView({block:"start"})},0)}
+
 function route(){
   if(nflush){nflush();nflush=null}
   const h=location.hash.slice(1);if(ro&&!(h===""||h==="overview")){ro.disconnect();ro=null}
-  const PG={stats,decide,quiz,notes};
-  if(h.startsWith("n-"))node(h.slice(2));else if(h.startsWith("x-"))exPage(h.slice(2));else if(h.startsWith("u-"))unit(h.slice(2));else if(PG[h])PG[h]();else overview();
-  const NV={"nav-st":"stats","nav-dc":"decide","nav-qz":"quiz","nav-nt":"notes"};
+  const PG={cram,stats,decide,quiz,notes};
+  if(h.startsWith("cram-"))cram(h.slice(5));else if(h.startsWith("n-"))node(h.slice(2));else if(h.startsWith("x-"))exPage(h.slice(2));else if(h.startsWith("u-"))unit(h.slice(2));else if(PG[h])PG[h]();else overview();
+  const NV={"nav-cr":"cram","nav-st":"stats","nav-dc":"decide","nav-qz":"quiz","nav-nt":"notes"};
   for(const k in NV)document.getElementById(k).classList.toggle("on",h===NV[k]);
-  document.getElementById("nav-ov").classList.toggle("on",!Object.values(NV).includes(h));
+  document.getElementById("nav-ov").classList.toggle("on",!Object.values(NV).includes(h)&&!h.startsWith("cram-"));if(h.startsWith("cram-"))document.getElementById("nav-cr").classList.add("on");
   window.scrollTo(0,0);
 }
 /* ===== 雲端同步：存到使用者 GitHub 帳號的私密 Gist（兩張地圖共用同一個金鑰與 Gist，各自一個檔案） ===== */
