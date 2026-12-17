@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技師考試讀書計畫</title>
+<meta name="claude:search" content="土木技師考試的讀書計畫，可以打勾並記住進度。分成時間規劃（2027 年 1 月到 11 月，每週要做的事）和章節規劃（六科的單元與小節點，結構分析、大地工程、結構設計連到學習地圖網站）。上方是一整年的週次進度條，像印在方格紙上的年度計畫表。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style id="css">/* VOICE everyday study tool: calm, exact, encouraging
+   IDEA an engineer's printed year planner on grid paper, one column per week
+   PICTURE the 46-week year strip: each week a column that fills as its boxes are ticked, coloured by phase, exam flag at the end
+   COLOUR white grid paper, ink black, structural blue / site orange / exam crimson for the three phases
+   TYPE Noto Sans TC 900 for titles + Noto Sans TC; Barlow Condensed for figures
+   LAYOUT laptop: title and three figures across the top, strip full width under them, tabs, then the week list with hanging week numbers; phone: stacked, strip stays full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#14161b,#e9ebf0);--mute:light-dark(#5b626e,#9ca3ae);--line:light-dark(#e2e5eb,#272b33);--grid:light-dark(#edf1f8,#181c23);--card:light-dark(#ffffff,#16191f);--p0:light-dark(#2457d6,#7598ff);--p1:light-dark(#d9530b,#ff8b4d);--p2:light-dark(#c4214b,#ff6f91);--sa:light-dark(#2457d6,#7598ff);--ge:light-dark(#8a5524,#d9a06a);--sd:light-dark(#0b7a72,#42c7bb);--cm:light-dark(#d9530b,#ff8b4d);--pm:light-dark(#6b3fd6,#a98bff);--sv:light-dark(#b3204e,#ff6f91)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.top{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line);padding:clamp(22px,3.5vw,44px) max(4vw,16px) 18px}
+.in{max-width:1240px;margin:0 auto}
+.hd{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,auto));gap:18px 34px;align-items:end}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;color:var(--mute);font-size:15px}
+.k{display:grid;gap:2px}
+.k b{font:600 clamp(34px,4.6vw,52px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k b small{font:500 16px "Noto Sans TC",sans-serif;margin-left:4px}
+.k>span{font-size:13px;color:var(--mute)}
+.k label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.k input{font:15px "Noto Sans TC",sans-serif;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#phs{display:flex;flex-wrap:wrap;gap:6px 22px;margin:26px 0 8px;font-size:14px}
+.ph{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.ph b{font-weight:700}
+.ph.p0 b{color:var(--p0)}.ph.p1 b{color:var(--p1)}.ph.p2 b{color:var(--p2)}
+#strip{display:grid;grid-template-columns:repeat(46,minmax(0,1fr));gap:3px;height:clamp(84px,12vw,132px);align-items:stretch}
+.c{position:relative;border:0;padding:0;border-radius:3px;cursor:pointer;overflow:visible;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--pc) 13%,var(--bg))}
+.c i{display:block;width:100%;background:var(--pc);border-radius:3px;transition:height .35s ease}
+.c.p0{--pc:var(--p0)}.c.p1{--pc:var(--p1)}.c.p2{--pc:var(--p2)}
+.c:hover,.c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.c.now{outline:2px solid var(--ink);outline-offset:2px}
+.flag{position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);font-size:12px;background:var(--p2);color:#fff;border-radius:4px;padding:0 4px;white-space:nowrap}
+#months{display:grid;grid-template-columns:repeat(46,minmax(0,1fr));gap:3px;font-size:12px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(4vw,16px)}
+.tabs .in{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:54px}
+.tabs a[role=tab]{text-decoration:none;font-weight:700;font-size:17px;padding:13px 2px;border-bottom:3px solid transparent}
+.tabs a[aria-selected=true]{border-color:var(--ink)}
+.tabs a[aria-selected=false]{color:var(--mute)}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:40px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px;min-height:40px}
+.btn:hover{border-color:var(--ink)}
+body[data-tab=c] .tt,body[data-tab=t] .tc{display:none}
+#bkp,#gp{max-width:1240px;margin:14px auto 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#gp p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+#gtk{width:100%;font:16px ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#gp .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.lnk{border:0;background:none;padding:0;color:var(--sd);text-decoration:underline;cursor:pointer;font-size:13px}
+#bkp p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+#bkt{width:100%;height:76px;font:13px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}
+#bkp .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#bkm{font-size:14px}
+main{padding:8px max(4vw,16px) 64px}
+main>.in{max-width:1240px}
+.phase{margin-top:28px}
+.phh{border-top:4px solid var(--pcol);padding-top:12px;margin-bottom:6px;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:4px 24px;align-items:baseline}
+.phase.p0{--pcol:var(--p0)}.phase.p1{--pcol:var(--p1)}.phase.p2{--pcol:var(--p2)}
+.phh h2{margin:0;font-size:24px;line-height:1.2;color:var(--pcol)}
+.phh p{margin:0;color:var(--mute);font-size:15px;max-width:72ch}
+.wk{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.wk.now{background:color-mix(in srgb,var(--pcol) 7%,var(--bg));box-shadow:-12px 0 0 color-mix(in srgb,var(--pcol) 7%,var(--bg)),12px 0 0 color-mix(in srgb,var(--pcol) 7%,var(--bg))}
+.wk.past{opacity:.5}
+.wl{display:grid;align-content:start}
+.wl b{font:600 40px/1 "Barlow Condensed",sans-serif;color:var(--pcol)}
+.wl span{font-size:14px;white-space:nowrap}
+.wl small{font-size:13px;color:var(--mute)}
+.wk.ok .wl small::after{content:" ✓ 完成";color:var(--pcol);font-weight:700}
+.wr h3{margin:2px 0 8px;font-size:18px;line-height:1.35}
+mark{background:var(--pcol);color:#fff;font-size:13px;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--sc) 40%,var(--line));border-radius:999px;padding:2px 4px 2px 10px;font-size:13px;max-width:100%}
+.chip button{border:0;background:none;padding:4px 0;cursor:pointer;color:var(--sc);font-weight:500;text-align:left}
+.chip em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip a{text-decoration:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--sc) 12%,var(--bg));color:var(--sc)}
+.s-sa{--sc:var(--sa)}.s-ge{--sc:var(--ge)}.s-sd{--sc:var(--sd)}.s-cm{--sc:var(--cm)}.s-pm{--sc:var(--pm)}.s-sv{--sc:var(--sv)}
+ul{list-style:none;margin:0;padding:0}
+.wr li label,.nodes label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;min-height:36px}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--pcol,var(--sc));cursor:pointer}
+input[type=checkbox]:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.sun span{color:var(--mute)}
+#bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 34px;margin:26px 0 8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:12px;align-items:center;text-decoration:none;padding:4px 0}
+.bn{font-weight:700;color:var(--sc)}
+.bt{height:14px;border-radius:7px;background:color-mix(in srgb,var(--sc) 13%,var(--bg));overflow:hidden}
+.bt i{display:block;height:100%;background:var(--sc);border-radius:7px}
+.bv{text-align:right;font:600 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.subj{margin-top:30px;--pcol:var(--sc)}
+.sh{border-top:4px solid var(--sc);padding-top:12px;margin-bottom:4px}
+.sh h2{margin:0;font-size:24px;color:var(--sc);line-height:1.2}
+.sh p{margin:2px 0 0;color:var(--mute);font-size:15px}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto 3.4em 90px;gap:12px;align-items:center;padding:12px 4px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--sc)}
+summary b{font:600 20px "Barlow Condensed",sans-serif;color:var(--sc)}
+.ut{font-weight:500}
+.uw{font-size:13px;color:var(--mute);white-space:nowrap}
+.un{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.ub{height:8px;border-radius:4px;background:color-mix(in srgb,var(--sc) 13%,var(--bg));overflow:hidden}
+.ub i{display:block;height:100%;background:var(--sc)}
+details.ok .ut::after{content:" ✓";color:var(--sc);font-weight:700}
+.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;padding:0 4px 4px 3.6em}
+.nodes li{display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.nodes small{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+.nodes a{text-decoration:none;color:var(--sc);flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.nodes a:hover{background:color-mix(in srgb,var(--sc) 12%,var(--bg))}
+.exs{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:6px 4px 16px 3.6em;font-size:14px}
+.exs label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.all{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.empty{color:var(--mute);padding:40px 0}
+.foot{color:var(--mute);font-size:13px;margin-top:40px}
+@media(max-width:860px){.hd{grid-template-columns:repeat(3,minmax(0,1fr))}.hd>div:first-child{grid-column:1/-1}.phh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wk{grid-template-columns:minmax(0,1fr);gap:4px}.wl{grid-template-columns:auto auto 1fr;gap:10px;align-items:baseline}.wl b{font-size:30px}.wl small{text-align:right}.nodes{grid-template-columns:minmax(0,1fr);padding-left:0}.exs{padding-left:0}summary{grid-template-columns:2.4em minmax(0,1fr) 3em;gap:8px}.uw,.ub{display:none}#strip{gap:1px;height:80px}#months{gap:1px;font-size:11px}#months span:nth-child(even){visibility:hidden}.k b{font-size:30px}.tools{margin-left:0}.flag{font-size:11px;padding:0 2px}}
+@media(prefers-reduced-motion:reduce){.c i{transition:none}*{scroll-behavior:auto!important}}
+.sync{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="hd"><div><h1>土木技師讀書計畫</h1><p class="sub">2027 年 1 月 4 日到 11 月考試・每週約 20～25 小時（平日 2.5 小時，週末各 5 小時）<br><b id="kw"></b></p></div>
+<div class="k"><b><span id="kd">—</span><small id="kdl">天</small></b><label>距離考試 <input type="date" id="exam" aria-label="考試日期"></label></div>
+<div class="k"><b id="k1">0%</b><span>時間規劃・<span id="k1s"></span></span></div>
+<div class="k"><b id="k2">0%</b><span>章節規劃・<span id="k2s"></span></span></div></div>
+<div id="phs"></div>
+<div id="strip" role="list" aria-label="46 週進度"></div>
+<div id="months" aria-hidden="true"></div>
+</div></header>
+<nav class="tabs"><div class="in"><a role="tab" id="tt" href="#time">時間規劃</a><a role="tab" id="tc" href="#chapters">章節規劃</a>
+<div class="tools"><label class="tt"><input type="checkbox" id="only">只看未完成</label><label class="tc"><input type="checkbox" id="only2">只看未完成</label><button class="btn tt" id="now">跳到本週</button><button class="btn" id="bk">備份碼</button><span id="sync" class="sync"></span></div></div></nav>
+<div id="bkp" hidden><p>把進度複製成一串文字，貼到另一台裝置的同一份計畫再按「匯入」。</p><textarea id="bkt" aria-label="備份碼"></textarea><div class="row"><button class="btn" id="bkc">複製</button><button class="btn" id="bki">匯入</button><button class="btn" id="bkx">關閉</button><span id="bkm" role="status"></span></div></div>
+<div id="gp" hidden><p>讀書計畫和結構分析、大地工程、結構設計三張學習地圖共用同一個雲端存檔。這個瀏覽器只要在任一張學習地圖開過雲端同步，重新整理這頁就會自動接上；也可以把同一把 GitHub 金鑰（ghp_ 開頭，只勾 gist）貼在這裡。</p><input id="gtk" type="password" placeholder="ghp_…" autocomplete="off" spellcheck="false" aria-label="GitHub 金鑰"><div class="row"><button class="btn" id="gon">開始同步</button><button class="btn" id="gx">關閉</button><span id="gm" role="status"></span></div></div>
+<main><div class="in"><div class="tt" id="timev"></div><div class="tc"><div id="bars"></div><div id="chapv"></div></div>
+<p class="foot">考試日期以考選部公告為準，可在上方改。三大計算科的單元與節點和學習地圖網站一致，點 ↗ 直接打開該節點。春節約在 2 月 5～10 日（第 5～6 週）。</p></div></main>
+<script type="application/json" id="st">{"v": 1, "ts": 0, "t": {}, "c": {}, "exam": "2027-11-20"}</script>
+<script id="data">// 其他科章節（結構分析、大地工程、結構設計改用學習地圖網站單元，見 build.py 的 MAPS）
+const OTHER={
+cm:[
+["C1","水泥與混凝土材料",["水泥種類與水化","摻料：飛灰、爐石、強塑劑","配比設計：安全、耐久、經濟（111 年考）","耐久性：氯離子、鹼骨材反應、中性化","低碳混凝土與淨零碳排（114 年考）","CLSM 與自充填混凝土（106 年考）"]],
+["C2","鋼材、骨材與瀝青",["鋼筋規格與續接器","骨材性質與試驗（110 年考）","瀝青與熱拌瀝青混凝土配比、含油量試驗（109 年考）"]],
+["C3","模板與鋼筋工程",["模板設計、組立與檢查","系統模板與再撐（114 年考）","鋼筋加工、綁紮、搭接與檢查（109 年考）"]],
+["C4","混凝土施工與品質",["拌和、運送、澆置與搗實","養護與冷縫","施工缺陷：蜂窩、爆孔、裂縫（105 年考）","現場澆注試體與非破壞檢測（113 年考）","地震後混凝土檢測（111 年考）"]],
+["C5","基礎與地下工程",["基樁施工：反循環樁與負摩擦（114 年考）","連續壁施工與導牆（110、113 年考）","擋土支撐與開挖監測","基礎防水止水與漏水處理（114 年考）","地梁封模與基礎損害修復（107、109 年考）"]],
+["C6","鋼構施工",["工廠製作、銲接與假安裝組立（106 年考）","銲接冷裂與預熱（111 年考）","吊裝與內爬式塔式吊車（113 年考）"]],
+["C7","道路與管線工程",["柔性鋪面各層施工與試驗（107、113 年考）","剛性鋪面","人手孔與維生管線施工（106 年考）","下水道維護管理（106 年考）"]],
+["C8","隧道與橋梁施工",["隧道工法：NATM、潛盾、明挖覆蓋（107 年考）","橋梁工法：場撐、懸臂、推進、預鑄節塊"]],
+["C9","補強、維護與時事題",["建物與橋梁耐震補強（109 年考）","樓板隔音與綠建材標章（110 年考）","自動化、BIM 與工業化施工（105 年考）","節能減碳與永續"]]],
+pm:[
+["P1","營造業法與技師法規",["營造業三類：綜合、專業、土木包工業（114 年考）","專任工程人員與工地主任","技師簽證責任"]],
+["P2","政府採購法",["招標方式與決標原則","技術服務與統包（106 年考）","異議、申訴、調解與仲裁（114 年考）"]],
+["P3","契約管理與爭議",["工程變更與變更設計成本（112、113 年考）","工程界面管理（111 年考）","專案管理廠商 PCM 的工作（111 年考）"]],
+["P4","品質管理",["三級品管制度","施工計畫書與品質計畫（110 年考）","施工日誌與監造報表（107 年考）","統計品管：混凝土強度試驗計算（110、112 年考）"]],
+["P5","進度管理與網圖",["節點式 AON 網圖繪製（105、106、112 年考）","要徑、總浮時與自由浮時","PDM 重疊關係","資源調配與趕工"]],
+["P6","成本與估價",["數量計算與單價分析","土方實方、鬆方、壓實方換算（110 年考）","實獲值管理 EVM（114 年考）","物價調整"]],
+["P7","工程經濟",["現值、年值、終值（112 年考）","IRR 與益本比","折舊與設備汰換（111 年考）","方案比較：自製或外包（113 年考）"]],
+["P8","職業安全衛生",["營造安全衛生設施標準：墜落、模板、開挖（111、113 年考）","重大職災通報條件","危害辨識與風險評估（105 年考）"]],
+["P9","風險管理與新趨勢",["設計階段風險評估","BIM 應用（105 年考）","生命週期與資產管理（110 年考）","社會住宅與工業化施工（114 年考）"]]],
+sv:[
+["Y1","誤差理論與平差",["誤差種類與精度指標","誤差傳播定律（114 年考）","加權平均與最小二乘平差"]],
+["Y2","距離測量",["捲尺改正：溫度、拉力、垂曲、傾斜","EDM 與全站儀測距","海平面歸算與投影改正（105 年考）"]],
+["Y3","角度測量與儀器誤差",["水平角與天頂角觀測（107 年考）","經緯儀軸系誤差與指標差（105 年考）","正倒鏡觀測消除誤差"]],
+["Y4","水準測量",["直接水準與閉合差","水準標尺與持尺誤差（114 年考）","球差氣差與三角高程","視準軸誤差：二釘法"]],
+["Y5","導線與控制測量",["方位角推算","導線閉合差與坐標平差（107、114 年考）","前方、後方、側方交會（111 年考）","工程控制網（106 年考）"]],
+["Y6","坐標系統與 GNSS",["TWD97 與 TM 二度分帶","橢球高、正高與大地起伏（114 年考）","GNSS、RTK 與 e-GNSS（105、107 年考）","磁偏角與子午線收斂角（114 年考）"]],
+["Y7","面積與土方",["坐標法與倍橫距法面積（105 年考）","平均斷面法與稜柱體公式（111 年考）","等高線與方格法土方"]],
+["Y8","路線與施工放樣",["單圓曲線要素與放樣（106 年考）","克羅梭曲線（111 年考）","豎曲線","道路橫斷面測量（106 年考）"]],
+["Y9","地形、航測與變形監測",["地形圖測製與比例尺","數值航測（110 年考）","結構物傾斜與變形監測（111 年考）"]]]};
+
+// 週次（第 1 週＝2027-01-04 週一）。u：本週單元（連到章節規劃）；t：本週要打勾的事
+const STD=['讀網站上這幾個單元的每個節點：觀念、公式、常考題型','考古題例題：先自己算一遍，再對網站詳解','小題目：這幾個單元答對 8 成以上','公式與易錯處抄進筆記或公式卡'];
+const STD2=['讀這幾章的重點（課本或講義）','寫這幾章的考古題，對答案並訂正','重點整理成一頁筆記'];
+const KEEP='計算科維持手感：結構分析 2 題、大地工程 1 題、結構設計 1 題';
+const WEEKS=[
+{th:'材料力學起步：應力應變、剪力彎矩圖',u:['sa:M1','sa:M4'],t:STD},
+{th:'軸力桿件與扭轉',u:['sa:M2','sa:M3'],t:STD},
+{th:'梁的應力分析（材力最常考，約 16%）',u:['sa:M5'],t:[...STD,'組合應力、剪力中心各多練一題']},
+{th:'柱挫屈＋結構穩定與靜定',u:['sa:M6','sa:S1'],t:STD},
+{th:'靜定梁、桁架、剛架',u:['sa:S2'],t:[...STD,'材力 6 單元小題目全部再刷一輪']},
+{th:'影響線（春節週，進度放輕）',u:['sa:S3'],t:[...STD,'春節前後趕不上的進度在這週補齊']},
+{th:'靜定結構彈性變形',u:['sa:S4'],t:STD},
+{th:'靜不定（上）：諧合變位法、傾角變位法（無側移）',u:['sa:S5'],t:['讀 S5-1～S5-4 節點','S5 諧合變位法、沉陷與彈簧題各做一題','傾角變位法（無側移）做兩題','網站「解題決策頁」看懂什麼時候用哪個方法']},
+{th:'靜不定（下）＋矩陣法，結構分析收尾',u:['sa:S5','sa:S6'],t:['讀 S5-5～S5-8 與 S6 節點','傾角變位法（有側移）做兩題、彎矩分配法一題','40 題考古題挑沒做過的寫完','結構分析筆記整理成一份總複習清單']},
+{th:'土壤基本性質、有效應力與滲流',u:['ge:S1','ge:S2'],t:[...STD,'結構分析回顧：S5 靜不定一題']},
+{th:'地中應力、壓密與沉陷',u:['ge:S3'],t:[...STD,'結構分析回顧：M5＋S4 各一題']},
+{th:'土壤剪力強度',u:['ge:S4'],t:[...STD,'結構分析回顧：S5 一題']},
+{th:'側向土壓力、擋土與淺基礎',u:['ge:F1','ge:F2'],t:[...STD,'結構分析回顧：小題目標「不熟」的節點']},
+{th:'深基礎與工址調查',u:['ge:F3','ge:F4'],t:[...STD,'結構分析回顧：S3 影響線一題']},
+{th:'土壤液化、地盤改良與邊坡穩定',u:['ge:F5','ge:F6'],t:[...STD,'結構分析回顧：S5 一題']},
+{th:'工程地質（偏記憶，一週讀完三單元）',u:['ge:G1','ge:G2','ge:G3'],t:['讀 G1～G3 每個節點','問答題：照網站答題架構練寫兩題','小題目：工程地質範圍答對 8 成以上','名詞解釋整理成一頁']},
+{th:'大地工程收尾：考古題與問答題架構',u:[],t:['41 題考古題挑沒做過的寫完','14 題問答題答題架構背熟關鍵字與考場可畫的圖','小題目「還沒答對的」範圍清空','結構分析回顧：S5＋M5 各一題']},
+{th:'RC 設計基本與梁的撓曲',u:['sd:R1','sd:R2'],t:[...STD,'網站「速查表」的 φ、β1、鋼筋量上下限抄進公式卡']},
+{th:'剪力、扭力與柱的 P–M',u:['sd:R3','sd:R4'],t:[...STD,'柱 P–M 互制圖自己畫一次（平衡點、純壓、純彎三點）']},
+{th:'使用性與鋼筋伸展',u:['sd:R5','sd:R6'],t:[...STD,'大地＋結構分析各一題維持手感']},
+{th:'版、基腳、擋土牆與耐震規定',u:['sd:R7','sd:R8'],t:[...STD,'RC 設計流程圖看一輪，112 年版和舊版的差異整理成一頁']},
+{th:'鋼構：鋼材、拉力與壓力構材',u:['sd:S1','sd:S2','sd:S3'],t:[...STD,'大地＋結構分析各一題維持手感']},
+{th:'鋼梁與梁柱',u:['sd:S4','sd:S5'],t:[...STD,'大地＋結構分析各一題維持手感']},
+{th:'螺栓與銲接接合，鋼構收尾',u:['sd:S6'],t:[...STD,'鋼構 LRFD 與 ASD 的公式差異整理成一頁','網站「考前必背」看一輪']},
+{th:'結構設計收尾：考古題全刷',u:[],t:['網站 40 題考古題拆解卡挑沒做過的寫完，看準備度','錯題回補到網站對應節點','結構設計公式卡與規範係數表整理完','三大科小題目「不熟」節點各刷一輪']},
+{th:'施工法：混凝土、鋼材、骨材與瀝青材料',u:['cm:C1','cm:C2'],t:[...STD2,KEEP]},
+{th:'施工法：模板、鋼筋與混凝土施工',u:['cm:C3','cm:C4'],t:[...STD2,KEEP]},
+{th:'施工法：基礎地下工程與鋼構施工',u:['cm:C5','cm:C6'],t:[...STD2,KEEP]},
+{th:'施工法：道路管線、隧道橋梁',u:['cm:C7','cm:C8'],t:[...STD2,KEEP]},
+{th:'施工法：補強維護與時事＋考古題',u:['cm:C9'],t:[...STD2,'施工法 105～114 年考古題各寫一份答題大綱',KEEP]},
+{th:'營建管理：法規、採購與契約',u:['pm:P1','pm:P2','pm:P3'],t:[...STD2,KEEP]},
+{th:'營建管理：品質管理與職安',u:['pm:P4','pm:P8'],t:[...STD2,'統計品管計算題做兩題',KEEP]},
+{th:'營建管理：網圖排程與成本',u:['pm:P5','pm:P6'],t:[...STD2,'網圖與要徑計算題做三題',KEEP]},
+{th:'營建管理：工程經濟、風險與新趨勢＋考古題',u:['pm:P7','pm:P9'],t:[...STD2,'營管 105～114 年考古題寫完（計算題一定要算）',KEEP]},
+{th:'工程測量：誤差理論與距離測量',u:['sv:Y1','sv:Y2'],t:[...STD2,KEEP]},
+{th:'工程測量：角度、水準與導線',u:['sv:Y3','sv:Y4','sv:Y5'],t:[...STD2,KEEP]},
+{th:'工程測量：坐標系統、面積土方與曲線放樣',u:['sv:Y6','sv:Y7','sv:Y8'],t:[...STD2,KEEP]},
+{th:'工程測量：地形航測＋考古題',u:['sv:Y9'],t:[...STD2,'測量 105～114 年考古題寫完',KEEP]},
+{th:'模擬考 1：結構分析＋大地工程',u:[],t:['限時模擬：114 年結構分析（2 小時）','限時模擬：114 年大地工程（2 小時）','錯題回補到網站對應節點','大地 14 題問答題架構背一輪']},
+{th:'模擬考 2：結構設計＋施工法',u:[],t:['限時模擬：113 年結構設計','限時模擬：113 年施工法','錯題回補','規範係數表背一輪']},
+{th:'模擬考 3：營建管理＋工程測量',u:[],t:['限時模擬：112 年營建管理','限時模擬：112 年工程測量','錯題回補','三大科小題目「還沒答對的」清空']},
+{th:'全真模擬一：照考程兩天考完六科',u:[],t:['全真模擬：111 年六科（照考試時間表）','計時檢討：哪一科寫不完、哪一題卡最久','錯題回補']},
+{th:'弱點加強週',u:[],t:['限時模擬：110 年結構分析＋大地工程','把章節規劃裡還沒打勾的單元補完','問答題：施工法、營管各寫三題完整答案']},
+{th:'模擬考 4：結構設計＋施工法＋營管',u:[],t:['限時模擬：109 年結構設計','限時模擬：109 年施工法或營管','錯題回補','公式卡全部看一輪']},
+{th:'全真模擬二：照考程兩天考完六科',u:[],t:['全真模擬：108 或 107 年六科','計時檢討與錯題回補','準備考場用品清單']},
+{th:'考前週：只複習，不學新東西',u:[],t:['只看公式卡、錯題本、問答題架構','確認考場、准考證與計算機機型（依考選部規定）','作息調到考試時間，睡飽']}];
+
+const MAPS={"sa": [["M1", "應力與應變之關係", [["M1-1", "應力與應變的定義"], ["M1-2", "虎克定律與材料常數"], ["M1-3", "廣義虎克定律（三軸）"], ["M1-4", "平面應力轉換"], ["M1-5", "主應力、最大剪應力與莫爾圓"], ["M1-6", "三維應力的主應力"], ["M1-7", "應變轉換與應變花"]]], ["M2", "軸力桿件", [["M2-1", "軸向變形"], ["M2-2", "靜不定軸力桿：諧合條件"], ["M2-3", "含間隙或製造誤差"], ["M2-4", "溫度應力"], ["M2-5", "複合桿（並聯）"], ["M2-6", "彈簧與桿件的串並聯"], ["M2-7", "軸力應變能與外力功"]]], ["M3", "扭矩桿件", [["M3-1", "圓軸扭轉公式"], ["M3-2", "扭轉角"], ["M3-3", "靜不定扭轉與複合軸"], ["M3-4", "動力傳遞"], ["M3-5", "薄壁管扭轉"], ["M3-6", "扭轉應變能"]]], ["M4", "梁之剪力與彎矩", [["M4-1", "支承與反力"], ["M4-2", "切斷面法求 V、M"], ["M4-3", "載重、剪力、彎矩的微分關係"], ["M4-4", "繪製剪力圖與彎矩圖"], ["M4-5", "最大彎矩的位置"], ["M4-6", "含內鉸的梁（格柏梁）"]]], ["M5", "梁之應力分析", [["M5-1", "斷面性質：形心與慣性矩"], ["M5-2", "彎曲正應力"], ["M5-3", "彎曲剪應力與剪力流"], ["M5-4", "軸力＋彎矩組合應力"], ["M5-5", "非對稱彎曲"], ["M5-6", "剪力中心"], ["M5-7", "梁的撓度與基本變位公式"]]], ["M6", "柱之挫屈臨界載重", [["M6-1", "穩定的概念"], ["M6-2", "微擾動平衡法"], ["M6-3", "歐拉公式"], ["M6-4", "有效長度係數 K"], ["M6-5", "臨界應力與細長比"], ["M6-6", "結構中的挫屈檢核"]]], ["S1", "結構之穩定與靜定", [["S1-1", "外部穩定"], ["S1-2", "梁與剛架的靜不定度"], ["S1-3", "桁架的靜不定度"], ["S1-4", "幾何不穩定"], ["S1-5", "選取贅餘力"]]], ["S2", "靜定梁、桁架及剛架分析", [["S2-1", "自由體圖與平衡"], ["S2-2", "桁架：節點法與零桿"], ["S2-3", "桁架：斷面法"], ["S2-4", "斜桿只受拉的桁架"], ["S2-5", "靜定剛架與三鉸拱"], ["S2-6", "纜索"], ["S2-7", "鉸接梁與組合結構"]]], ["S3", "靜定結構之影響線", [["S3-1", "影響線的意義"], ["S3-2", "靜力法"], ["S3-3", "Müller-Breslau 原理"], ["S3-4", "桁架影響線"], ["S3-5", "影響線的應用"], ["S3-6", "三鉸剛架與格柏結構的影響線"]]], ["S4", "靜定結構之彈性變形", [["S4-1", "曲率與 M/EI 圖"], ["S4-2", "彎矩面積法"], ["S4-3", "共軛梁法"], ["S4-4", "單位載重法（虛功法）"], ["S4-5", "卡氏第二定理"], ["S4-6", "應變能"], ["S4-7", "溫度、支承沉陷、製作誤差"]]], ["S5", "靜不定結構分析", [["S5-1", "靜不定度與解法選擇"], ["S5-2", "諧合變位法（力法）"], ["S5-3", "沉陷、溫度、彈簧與製作誤差"], ["S5-4", "傾角變位法（無側移）"], ["S5-5", "傾角變位法（有側移）"], ["S5-6", "固端彎矩"], ["S5-7", "彎矩分配法"], ["S5-8", "對稱與反對稱"]]], ["S6", "結構矩陣分析", [["S6-1", "自由度與編號"], ["S6-2", "構件勁度矩陣"], ["S6-3", "座標轉換"], ["S6-4", "組合整體勁度矩陣"], ["S6-5", "等效節點載重、求解與桿端力"]]]], "ge": [["S1", "土壤基本性質、分類與夯實", [["S1-1", "土壤顆粒與黏土礦物"], ["S1-2", "三相關係（重量–體積關係）"], ["S1-3", "相對密度"], ["S1-4", "阿太堡限度與稠度指數"], ["S1-5", "粒徑分布與級配"], ["S1-6", "統一土壤分類法（USCS）"], ["S1-7", "夯實試驗與夯實曲線"], ["S1-8", "土方計算：借土、填土與加水"]]], ["S2", "有效應力與滲流", [["S2-1", "有效應力原理"], ["S2-2", "水頭與達西定律"], ["S2-3", "滲透係數的求法"], ["S2-4", "層狀土壤的等值滲透係數"], ["S2-5", "向上滲流、臨界水力坡降與砂湧"], ["S2-6", "二維滲流與流線網"], ["S2-7", "管湧、上舉與濾層"]]], ["S3", "地中應力、壓密與沉陷", [["S3-1", "地中應力增量"], ["S3-2", "單向度壓密試驗與壓縮性參數"], ["S3-3", "預壓密應力與過壓密比"], ["S3-4", "主壓密沉陷量"], ["S3-5", "壓密速率（Terzaghi 一維壓密理論）"], ["S3-6", "二次壓密"], ["S3-7", "沉陷綜合題型與彈性沉陷"]]], ["S4", "土壤剪力強度", [["S4-1", "莫爾–庫倫破壞準則"], ["S4-2", "直剪試驗與三軸試驗"], ["S4-3", "孔隙水壓參數 A、B"], ["S4-4", "CU 試驗與總應力、有效應力包絡線"], ["S4-5", "UU、無圍壓縮與 φ＝0 分析"], ["S4-6", "應力路徑（p–q 圖）"], ["S4-7", "砂土的剪力行為與臨界狀態"], ["S4-8", "黏土的靈敏度、觸變性與過壓密行為"], ["S4-9", "三軸試驗與單向度壓密試驗的比較"]]], ["F1", "側向土壓力與擋土開挖", [["F1-1", "靜止、主動與被動土壓力"], ["F1-2", "Rankine 土壓力"], ["F1-3", "庫倫土壓力與楔形分析"], ["F1-4", "擋土牆穩定檢核"], ["F1-5", "地下水與排水對擋土結構的影響"], ["F1-6", "穩定液槽溝與連續壁"], ["F1-7", "深開挖支撐與開挖底面穩定"]]], ["F2", "淺基礎", [["F2-1", "淺基礎型式與承載力破壞模式"], ["F2-2", "Terzaghi 承載力公式"], ["F2-3", "一般承載力公式與修正係數"], ["F2-4", "地下水位對承載力的影響"], ["F2-5", "容許承載力與基礎尺寸設計"], ["F2-6", "基礎沉陷與容許沉陷"], ["F2-7", "地下室上浮力與抗浮檢核"]]], ["F3", "深基礎（樁）", [["F3-1", "樁的種類與施工方法"], ["F3-2", "單樁點承載力"], ["F3-3", "樁身摩擦力：α 法"], ["F3-4", "樁身摩擦力：β 法與 λ 法"], ["F3-5", "群樁承載力"], ["F3-6", "群樁沉陷"], ["F3-7", "樁載重試驗與打樁公式"], ["F3-8", "負摩擦力"]]], ["F4", "工址調查與現地試驗", [["F4-1", "調查流程、鑽孔數量與深度"], ["F4-2", "標準貫入試驗（SPT）"], ["F4-3", "圓錐貫入試驗與十字片剪試驗"], ["F4-4", "取樣與擾動"], ["F4-5", "地下水調查與現地透水試驗"], ["F4-6", "由試驗結果估計設計參數"]]], ["F5", "土壤液化與地盤改良", [["F5-1", "土壤液化的機制與條件"], ["F5-2", "簡易液化評估：CSR、CRR 與 FL"], ["F5-3", "液化潛能指數 PL"], ["F5-4", "地盤改良工法總覽"], ["F5-5", "動力夯實"], ["F5-6", "振動擠壓砂樁與振動浮實"], ["F5-7", "預壓、排水帶與真空壓密"]]], ["F6", "邊坡穩定", [["F6-1", "邊坡破壞型式與安全係數"], ["F6-2", "無限邊坡"], ["F6-3", "圓弧滑動：φ＝0 分析"], ["F6-4", "切片法：普通切片法與 Bishop 簡化法"], ["F6-5", "蓄水、水位驟降與土壩"], ["F6-6", "坡地防災與生態工法"]]], ["G1", "岩石、地層與地質構造", [["G1-1", "三大岩類與台灣常見岩石"], ["G1-2", "地層、地質年代與不整合"], ["G1-3", "位態：走向、傾向與傾角"], ["G1-4", "褶皺與豚背構造"], ["G1-5", "斷層"], ["G1-6", "活動斷層與斷層泥"], ["G1-7", "台灣大地構造：板塊、大地應力與混同層"]]], ["G2", "岩體不連續面與岩體分類", [["G2-1", "不連續面與 ISRM 十項描述"], ["G2-2", "岩心紀錄：RQD、CR、Jv 與岩塊大小"], ["G2-3", "岩石材料試驗"], ["G2-4", "不連續面的剪力強度"], ["G2-5", "岩體分類：RMR 與 Q 系統"], ["G2-6", "現地應力、岩爆與擠壓"]]], ["G3", "工程地質調查與應用", [["G3-1", "工程地質調查的階段與方法"], ["G3-2", "地球物理探測：折射震測與地電阻"], ["G3-3", "岩盤透水性與現地岩體試驗"], ["G3-4", "隧道工程地質"], ["G3-5", "壩址與水庫地質"], ["G3-6", "岩盤開挖方法與入岩施工"], ["G3-7", "坡地災害與地質敏感區"]]]], "sd": [["R1", "設計基本：載重組合、φ 與斷面分析假設", [["R1-1", "強度設計法與規範版本"], ["R1-2", "載重組合"], ["R1-3", "材料性質：Ec、fr、Es、εy"], ["R1-4", "φ 與淨拉應變分類"], ["R1-5", "斷面分析假設與等值矩形應力塊"], ["R1-6", "考卷作答規格"]]], ["R2", "梁的撓曲（單筋、雙筋、T 梁）", [["R2-1", "單筋矩形梁分析"], ["R2-2", "拉力控制與鋼筋量上下限"], ["R2-3", "單筋梁設計（求 As）"], ["R2-4", "雙筋梁"], ["R2-5", "T 形梁與有效翼寬"], ["R2-6", "非矩形斷面（梯形、三角形）"], ["R2-7", "鋼筋排列、保護層與施工性"], ["R2-8", "連續梁支承處負彎矩"]]], ["R3", "剪力、扭力與剪力摩擦", [["R3-1", "混凝土剪力強度 Vc"], ["R3-2", "箍筋設計：Vs、間距與 Av,min"], ["R3-3", "無剪力筋構材（版、牆、基腳）"], ["R3-4", "扭力：門檻扭矩與平衡、諧合扭力"], ["R3-5", "扭力鋼筋設計"], ["R3-6", "剪力摩擦"]]], ["R4", "柱：軸力與彎矩（P–M）", [["R4-1", "軸力強度 Po 與 Pn,max"], ["R4-2", "應變諧合求一組 (Pn, Mn)"], ["R4-3", "P–M 互制圖與平衡點"], ["R4-4", "已知 Pn（或 e）求 Mn"], ["R4-5", "柱的縱筋與橫向鋼筋細節"], ["R4-6", "細長柱與彎矩放大"], ["R4-7", "雙軸彎曲"]]], ["R5", "使用性：撓度與裂縫", [["R5-1", "開裂轉換斷面與 Icr"], ["R5-2", "有效慣性矩 Ie（112 年版與舊版）"], ["R5-3", "即時撓度與活載重撓度"], ["R5-4", "長期撓度與容許撓度表"], ["R5-5", "免算撓度的最小厚度"], ["R5-6", "裂縫控制：鋼筋間距"]]], ["R6", "鋼筋伸展、彎鉤與搭接", [["R6-1", "伸展長度觀念與修正因數"], ["R6-2", "受拉伸展長度"], ["R6-3", "受壓伸展長度"], ["R6-4", "標準彎鉤與 ℓdh"], ["R6-5", "搭接：拉力甲乙級與受壓搭接"], ["R6-6", "鋼筋截斷與延伸"]]], ["R7", "版、基腳、擋土牆與托架", [["R7-1", "單向版與雙向版"], ["R7-2", "單向版設計與溫度鋼筋"], ["R7-3", "擴展基腳：單向剪、雙向剪與撓曲"], ["R7-4", "柱與基腳接合：承壓與插筋"], ["R7-5", "懸臂式擋土牆牆身"], ["R7-6", "托架（牛腿）"]]], ["R8", "耐震設計特別規定", [["R8-1", "韌性設計與強柱弱梁"], ["R8-2", "特殊抗彎矩構架梁"], ["R8-3", "耐震柱縱筋"], ["R8-4", "柱圍束區橫向鋼筋"], ["R8-5", "非圍束區與柱的剪力設計"], ["R8-6", "梁柱接頭"]]], ["S1", "鋼材、設計法與斷面性質", [["S1-1", "結構用鋼材與性質"], ["S1-2", "ASD 與 LRFD"], ["S1-3", "斷面分類：寬厚比 λp、λr"], ["S1-4", "塑性彎矩與形狀因子"], ["S1-5", "主軸、迴轉半徑與組合斷面"]]], ["S2", "拉力構材", [["S2-1", "拉力構材的三種強度"], ["S2-2", "淨斷面積與交錯孔"], ["S2-3", "有效淨面積與剪力遲滯 U"], ["S2-4", "塊狀剪力"], ["S2-5", "長細比限制"]]], ["S3", "壓力構材（柱）", [["S3-1", "尤拉挫屈與有效長度係數 K"], ["S3-2", "構架柱的 K 與靠桿效應"], ["S3-3", "LRFD 柱強度：λc 與 Fcr"], ["S3-4", "ASD 柱容許應力 Fa"], ["S3-5", "細長肢材折減 Q"], ["S3-6", "組合受壓構材與撓曲扭轉挫屈"]]], ["S4", "受撓構材（梁）", [["S4-1", "梁的降伏彎矩與塑性彎矩"], ["S4-2", "側向扭轉挫屈 LTB"], ["S4-3", "局部挫屈：翼板與腹板"], ["S4-4", "側撐配置設計"], ["S4-5", "ASD 梁的容許彎曲應力"], ["S4-6", "剪力與使用性（撓度、振動）"], ["S4-7", "蓋板補強與組合斷面"]]], ["S5", "梁柱（軸力＋彎矩）", [["S5-1", "二階效應：P–δ 與 P–Δ"], ["S5-2", "LRFD 互制式（8.2-1a、8.2-1b）"], ["S5-3", "放大係數 B1 與 Cm"], ["S5-4", "ASD 梁柱：穩定性與降伏性準則"], ["S5-5", "從結構拆出梁柱"], ["S5-6", "反求可承受的最大荷載"]]], ["S6", "接合：螺栓與銲接", [["S6-1", "螺栓種類與接合型式"], ["S6-2", "螺栓剪力與孔壁承壓"], ["S6-3", "高強度螺栓鎖緊與抗滑"], ["S6-4", "填角銲：尺寸限制與強度"], ["S6-5", "接合板：剪力降伏、剪力斷裂、塊狀剪力"], ["S6-6", "接合設計的其他考量"]]]]};
+const HEAD="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>技師考試讀書計畫<\/title>\n<meta name=\"claude:search\" content=\"土木技師考試的讀書計畫，可以打勾並記住進度。分成時間規劃（2027 年 1 月到 11 月，每週要做的事）和章節規劃（六科的單元與小節點，結構分析、大地工程、結構設計連到學習地圖網站）。上方是一整年的週次進度條，像印在方格紙上的年度計畫表。\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap\" rel=\"stylesheet\">\n",BODY="\n<header class=\"top\"><div class=\"in\">\n<div class=\"hd\"><div><h1>土木技師讀書計畫<\/h1><p class=\"sub\">2027 年 1 月 4 日到 11 月考試・每週約 20～25 小時（平日 2.5 小時，週末各 5 小時）<br><b id=\"kw\"><\/b><\/p><\/div>\n<div class=\"k\"><b><span id=\"kd\">—<\/span><small id=\"kdl\">天<\/small><\/b><label>距離考試 <input type=\"date\" id=\"exam\" aria-label=\"考試日期\"><\/label><\/div>\n<div class=\"k\"><b id=\"k1\">0%<\/b><span>時間規劃・<span id=\"k1s\"><\/span><\/span><\/div>\n<div class=\"k\"><b id=\"k2\">0%<\/b><span>章節規劃・<span id=\"k2s\"><\/span><\/span><\/div><\/div>\n<div id=\"phs\"><\/div>\n<div id=\"strip\" role=\"list\" aria-label=\"46 週進度\"><\/div>\n<div id=\"months\" aria-hidden=\"true\"><\/div>\n<\/div><\/header>\n<nav class=\"tabs\"><div class=\"in\"><a role=\"tab\" id=\"tt\" href=\"#time\">時間規劃<\/a><a role=\"tab\" id=\"tc\" href=\"#chapters\">章節規劃<\/a>\n<div class=\"tools\"><label class=\"tt\"><input type=\"checkbox\" id=\"only\">只看未完成<\/label><label class=\"tc\"><input type=\"checkbox\" id=\"only2\">只看未完成<\/label><button class=\"btn tt\" id=\"now\">跳到本週<\/button><button class=\"btn\" id=\"bk\">備份碼<\/button><span id=\"sync\" class=\"sync\"><\/span><\/div><\/div><\/nav>\n<div id=\"bkp\" hidden><p>把進度複製成一串文字，貼到另一台裝置的同一份計畫再按「匯入」。<\/p><textarea id=\"bkt\" aria-label=\"備份碼\"><\/textarea><div class=\"row\"><button class=\"btn\" id=\"bkc\">複製<\/button><button class=\"btn\" id=\"bki\">匯入<\/button><button class=\"btn\" id=\"bkx\">關閉<\/button><span id=\"bkm\" role=\"status\"><\/span><\/div><\/div>\n<div id=\"gp\" hidden><p>讀書計畫和結構分析、大地工程、結構設計三張學習地圖共用同一個雲端存檔。這個瀏覽器只要在任一張學習地圖開過雲端同步，重新整理這頁就會自動接上；也可以把同一把 GitHub 金鑰（ghp_ 開頭，只勾 gist）貼在這裡。<\/p><input id=\"gtk\" type=\"password\" placeholder=\"ghp_…\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"GitHub 金鑰\"><div class=\"row\"><button class=\"btn\" id=\"gon\">開始同步<\/button><button class=\"btn\" id=\"gx\">關閉<\/button><span id=\"gm\" role=\"status\"><\/span><\/div><\/div>\n<main><div class=\"in\"><div class=\"tt\" id=\"timev\"><\/div><div class=\"tc\"><div id=\"bars\"><\/div><div id=\"chapv\"><\/div><\/div>\n<p class=\"foot\">考試日期以考選部公告為準，可在上方改。三大計算科的單元與節點和學習地圖網站一致，點 ↗ 直接打開該節點。春節約在 2 月 5～10 日（第 5～6 週）。<\/p><\/div><\/main>\n";
+</script>
+<script id="app">{
+const SA_URL='https://mochi0524.github.io/sa-map-587829a9/',GE_URL='https://mochi0524.github.io/ge-map-8ee602bc/',SD_URL='https://mochi0524.github.io/sd-map-b944a1a0/';
+const LKEY='pe-plan-v1',START=new Date(2027,0,4);
+const PH=[{n:'打底：三大計算科',a:1,b:25,d:'結構分析、大地工程、結構設計各約兩個月，後面的週次都穿插前一科的題目，免得讀過就忘。'},
+{n:'補其他科：偏記憶的科目',a:26,b:38,d:'施工法（含工程材料）、營建管理、工程測量放在這段，離考試近比較記得住。每週保留幾題計算科維持手感。'},
+{n:'衝刺：模擬考與錯題',a:39,b:46,d:'每週一到兩次限時模擬，回頭補錯題，背問答題架構和規範係數。'}];
+const SUBJ=[{k:'sa',n:'結構分析',sub:'材料力學＋結構學・網站單元',url:SA_URL,map:1,ex:['考古題詳解','小題目 8 成','二刷']},
+{k:'ge',n:'大地工程',sub:'土壤力學＋基礎工程＋工程地質・網站單元',url:GE_URL,map:1,ex:['考古題詳解','小題目 8 成','二刷']},
+{k:'sd',n:'結構設計',sub:'RC＋鋼構・網站單元',url:SD_URL,map:1,ex:['考古題詳解','小題目 8 成','二刷']},
+{k:'cm',n:'施工法',sub:'土木、建築施工法與工程材料',ex:['考古題','二刷']},
+{k:'pm',n:'營建管理',sub:'法規、採購、品管、排程、經濟',ex:['考古題','二刷']},
+{k:'sv',n:'工程測量',sub:'平面測量與施工測量',ex:['考古題','二刷']}];
+for(const s of SUBJ){s.units=s.map?MAPS[s.k].map(u=>({id:u[0],t:u[1],it:u[2]})):OTHER[s.k].map(u=>({id:u[0],t:u[1],it:u[2].map((x,i)=>[u[0]+'-'+(i+1),x])}))}
+const UIDX={};for(const s of SUBJ)for(const u of s.units)UIDX[s.k+':'+u.id]={s,u};
+const $=q=>document.querySelector(q),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},md=d=>(d.getMonth()+1)+'/'+d.getDate();
+const W=WEEKS.map((w,i)=>({...w,n:i+1,s:addD(START,i*7),e:addD(START,i*7+6),ph:PH.findIndex(p=>i+1>=p.a&&i+1<=p.b)}));
+// 狀態：localStorage＋（artifact 版）寫回頁面本身，換裝置也跟著走
+// 結構設計由暫用章節（R1～R9、T1～T8）換成網站單元（R1～R8、S1～S6）：舊勾依內容對照搬過去
+const SDMAP={'R1-1':'R1-2','R1-2':'R1-4','R1-3':'R1-3','R1-4':'R1-5','R2-1':'R2-1','R2-2':'R2-2','R2-3':'R2-2','R2-4':'R2-4','R2-5':'R2-3','R3-1':'R2-5','R3-2':'R2-5','R3-3':'R5-2','R3-4':'R5-6','R4-1':'R3-2','R4-2':'R3-2','R4-3':'R3-4','R5-1':'R4-1','R5-2':'R4-3','R5-3':'R4-4','R5-4':'R4-5','R6-1':'R4-6','R6-2':'R4-6','R6-3':'R4-7','R7-1':'R6-2','R7-2':'R6-4','R7-3':'R6-3','R7-4':'R6-5','R8-1':'R7-2','R8-2':'R7-1','R8-3':'R7-3','R8-4':'R7-4','R9-1':'R8-2','R9-2':'R8-1','R9-3':'R8-4','R9-4':'R8-6','T1-1':'S1-1','T1-2':'S1-2','T1-3':'S1-3','T2-1':'S2-1','T2-2':'S2-3','T2-3':'S2-2','T2-4':'S2-4','T3-1':'S3-1','T3-2':'S3-3','T3-3':'S3-6','T4-1':'S4-1','T4-2':'S4-2','T4-3':'S4-3','T4-4':'S4-6','T5-1':'S5-3','T5-2':'S5-2','T5-3':'S5-5','T6-1':'S6-3','T6-2':'S6-2','T6-3':'S6-2','T7-1':'S6-4','T7-2':'S6-4','T7-3':'S6-4','T8-1':'S1-4'},
+ SDUNIT={R1:'R1',R2:'R2',R4:'R3',R5:'R4',R7:'R6',R8:'R7',R9:'R8',T1:'S1',T2:'S2',T3:'S3',T4:'S4',T5:'S5',T6:'S6'};
+const migSd=o=>{if(!o||o.sdv>=2||!o.c)return o;const c={},src={};
+ for(const k in o.c){if(!k.startsWith('sd:')){c[k]=o.c[k];continue}const x=k.slice(3),m=x.match(/^(\w+)#(\d)$/);
+  if(m){const u=SDUNIT[m[1]];if(u)c['sd:'+u+'#'+(m[2]==='1'?2:0)]=1}else if(SDMAP[x])(src[SDMAP[x]]=src[SDMAP[x]]||[]).push(x)}
+ for(const n in src){const all=Object.keys(SDMAP).filter(k=>SDMAP[k]===n);if(all.every(k=>o.c['sd:'+k]))c['sd:'+n]=1}
+ o.c=c;o.sdv=2;return o};
+let st={v:1,sdv:2,ts:0,t:{},c:{},exam:'2027-11-20'};
+try{const e=migSd(JSON.parse($('#st').textContent));if(e&&e.v)st=Object.assign(st,e)}catch(e){}
+try{const l=migSd(JSON.parse(localStorage.getItem(LKEY)||'null'));if(l&&l.v&&l.ts>st.ts)st=Object.assign(st,l)}catch(e){}
+let ART=null,timer=0,syncMsg='只存在這個瀏覽器';
+const saveLocal=()=>{try{localStorage.setItem(LKEY,JSON.stringify(st))}catch(e){}};
+const doc=()=>'<!DOCTYPE html>\n<html lang="zh-Hant">\n<head>'+HEAD+'<style id="css">'+$('#css').textContent+'</style>\n</head>\n<body>'+BODY+'<script type="application/json" id="st">'+JSON.stringify(st).replace(/</g,'\\u003c')+'<\/script>\n<script id="data">'+$('#data').textContent+'<\/script>\n<script id="app">'+$('#app').textContent+'<\/script>\n</body>\n</html>\n';
+const push=async()=>{timer=0;if(!ART)return;try{sessionStorage.setItem('pe-view',JSON.stringify({tab:location.hash,y:scrollY,open:[...document.querySelectorAll('details[open]')].map(d=>d.id)}));syncMsg='同步中…';status();await ART.publish(doc())}catch(e){syncMsg=/not_(granted|writer)/.test(String(e&&(e.code||e.message||e)))?'只存在這個瀏覽器（唯讀）':'雲端同步失敗，已存在這個瀏覽器';status()}};
+let later=()=>{clearTimeout(timer);if(ART)timer=setTimeout(push,2500)};
+addEventListener('visibilitychange',()=>{if(document.hidden&&timer){clearTimeout(timer);push()}});
+const set=(m,id,v)=>{if(v)st[m][id]=1;else delete st[m][id];st.ts=Date.now();saveLocal();later()};
+// 進度計算
+const unitIds=u=>u.it.map(x=>x[0]);
+const uDone=(k,u)=>u.it.filter(x=>st.c[k+':'+x[0]]).length;
+const subjPct=s=>{let a=0,b=0;for(const u of s.units){a+=uDone(s.k,u)+s.ex.filter((_,i)=>st.c[s.k+':'+u.id+'#'+i]).length;b+=u.it.length+s.ex.length}return[a,b]};
+const wDone=w=>w.t.filter((_,i)=>st.t[w.n+'-'+i]).length;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const curWeek=()=>{const k=Math.floor((today()-START)/864e5/7)+1;return k<1?1:k>W.length?W.length:k};
+const examD=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(st.exam||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+function status(){$('#sync').textContent=syncMsg}
+function head(){
+ const tt=W.reduce((a,w)=>a+w.t.length,0),td=W.reduce((a,w)=>a+wDone(w),0);
+ let ca=0,cb=0;for(const s of SUBJ){const[a,b]=subjPct(s);ca+=a;cb+=b}
+ const ex=examD(),days=ex?Math.round((ex-today())/864e5):null,bf=Math.round((START-today())/864e5);
+ $('#kd').textContent=days==null?'—':days;
+ $('#kdl').textContent=days!=null&&days<0?'天前考完':'天';
+ $('#k1').textContent=Math.round(td/tt*100)+'%';$('#k1s').textContent=td+' / '+tt+' 項';
+ $('#k2').textContent=Math.round(ca/cb*100)+'%';$('#k2s').textContent=ca+' / '+cb+' 格';
+ $('#kw').textContent=bf>0?'1 月 4 日開始，還有 '+bf+' 天':'本週是第 '+curWeek()+' 週';
+ // 年度條
+ const cw=bf>0?0:curWeek(),exW=ex?Math.floor((ex-START)/864e5/7)+1:0;
+ $('#strip').innerHTML=W.map(w=>{const p=wDone(w)/w.t.length*100;return `<button class="c p${w.ph}${w.n===cw?' now':''}${p===100?' full':''}" data-go="${w.n}" title="第 ${w.n} 週 ${md(w.s)}–${md(w.e)}：${esc(w.th)}（${Math.round(p)}%）" aria-label="第 ${w.n} 週"><i style="height:${p}%"></i>${w.n===exW?'<b class="flag">考</b>':''}</button>`}).join('');
+ let mh='',last=-1;W.forEach((w,i)=>{const m=w.s.getMonth();if(m!==last){mh+=`<span style="grid-column:${i+1}/span 3">${m+1}月</span>`;last=m}});$('#months').innerHTML=mh;
+ $('#phs').innerHTML=PH.map((p,i)=>`<span class="ph p${i}"><b>${esc(p.n)}</b>${md(W[p.a-1].s)}–${md(W[p.b-1].e)}</span>`).join('');
+}
+function chip(ref){const x=UIDX[ref];if(!x)return'';const{s,u}=x,d=uDone(s.k,u),n=u.it.length;
+ const link=s.url?`<a href="${s.url}#u-${u.id}" target="_blank" rel="noopener" title="打開網站單元">↗</a>`:'';
+ return `<span class="chip s-${s.k}"><button class="goc" data-u="${s.k}:${u.id}">${esc(s.n)} ${u.id} ${esc(u.t)}</button><em>${d}/${n}</em>${link}</span>`}
+function timeView(){
+ const only=$('#only').checked,cw=Math.floor((today()-START)/864e5/7)+1,ex=examD();
+ let h='';PH.forEach((p,pi)=>{
+  h+=`<section class="phase p${pi}"><div class="phh"><h2>${esc(p.n)}</h2><p>${md(W[p.a-1].s)}–${md(W[p.b-1].e)}・第 ${p.a}～${p.b} 週。${esc(p.d)}</p></div>`;
+  for(const w of W.slice(p.a-1,p.b)){const d=wDone(w),all=d===w.t.length;if(only&&all)continue;
+   const past=ex&&w.s>ex;
+   h+=`<article class="wk${w.n===cw?' now':''}${all?' ok':''}${past?' past':''}" id="w${w.n}"><div class="wl"><b>${w.n}</b><span>${md(w.s)}–${md(w.e)}</span><small>${d}/${w.t.length}</small></div><div class="wr"><h3>${esc(w.th)}${w.n===cw?'<mark>本週</mark>':''}</h3>${w.u.length?'<div class="chips">'+w.u.map(chip).join('')+'</div>':''}<ul>`+
+   w.t.map((t,i)=>{const id=w.n+'-'+i;return `<li><label><input type="checkbox" data-t="${id}"${st.t[id]?' checked':''}><span>${esc(t)}</span></label></li>`}).join('')+
+   `<li class="sun"><label><input type="checkbox" data-t="${w.n}-r"${st.t[w.n+'-r']?' checked':''}><span>週日：本週錯題與筆記整理（約 1 小時）</span></label></li></ul></div></article>`}
+  h+='</section>'});
+ $('#timev').innerHTML=h||'<p class="empty">全部完成了。</p>';
+}
+function chapView(){
+ const only=$('#only2').checked;
+ $('#bars').innerHTML=SUBJ.map(s=>{const[a,b]=subjPct(s),p=Math.round(a/b*100);return `<a class="bar s-${s.k}" href="#chapters" data-s="${s.k}"><span class="bn">${esc(s.n)}</span><span class="bt"><i style="width:${p}%"></i></span><span class="bv">${p}%</span></a>`}).join('');
+ $('#chapv').innerHTML=SUBJ.map(s=>{const[a,b]=subjPct(s);
+  return `<section class="subj s-${s.k}" id="s-${s.k}"><div class="sh"><h2>${esc(s.n)}</h2><p>${esc(s.sub)}・${s.units.length} 單元・${a}/${b} 格${s.url?`・<a href="${s.url}" target="_blank" rel="noopener">打開網站 ↗</a>`:''}</p></div>`+
+  s.units.map(u=>{const d=uDone(s.k,u),n=u.it.length,exd=s.ex.filter((_,i)=>st.c[s.k+':'+u.id+'#'+i]).length,full=d===n&&exd===s.ex.length;if(only&&full)return'';
+   const wk=W.filter(w=>w.u.includes(s.k+':'+u.id)).map(w=>w.n);
+   return `<details id="d-${s.k}-${u.id}"${full?' class="ok"':''}><summary><b>${u.id}</b><span class="ut">${esc(u.t)}</span><span class="uw">${wk.length?'第 '+wk.join('、')+' 週':''}</span><span class="un">${d}/${n}</span><span class="ub"><i style="width:${Math.round(d/n*100)}%"></i></span></summary><ul class="nodes">`+
+   u.it.map(x=>{const id=s.k+':'+x[0];return `<li><label><input type="checkbox" data-c="${id}"${st.c[id]?' checked':''}><span><small>${s.map?x[0]:''}</small>${esc(x[1])}</span></label>${s.url?`<a href="${s.url}#n-${x[0]}" target="_blank" rel="noopener" aria-label="打開節點">↗</a>`:''}</li>`}).join('')+
+   `</ul><div class="exs">${s.ex.map((e,i)=>{const id=s.k+':'+u.id+'#'+i;return `<label><input type="checkbox" data-c="${id}"${st.c[id]?' checked':''}>${esc(e)}</label>`}).join('')}<button class="all" data-all="${s.k}:${u.id}">${d===n?'取消全部節點':'節點全部打勾'}</button></div></details>`}).join('')+'</section>'}).join('');
+}
+function render(){head();const t=location.hash==='#chapters'?'c':'t';
+ document.body.dataset.tab=t;$('#tt').setAttribute('aria-selected',t==='t');$('#tc').setAttribute('aria-selected',t==='c');
+ if(t==='t')timeView();else chapView();status()}
+document.addEventListener('change',e=>{const x=e.target;
+ if(x.dataset.t){set('t',x.dataset.t,x.checked);head();const w=x.closest('.wk');if(w){const n=+w.id.slice(1),ww=W[n-1];w.querySelector('.wl small').textContent=wDone(ww)+'/'+ww.t.length;w.classList.toggle('ok',wDone(ww)===ww.t.length)}}
+ else if(x.dataset.c){set('c',x.dataset.c,x.checked);const op=[...document.querySelectorAll('details[open]')].map(d=>d.id),y=scrollY;render();op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});scrollTo(0,y)}
+ else if(x.id==='only'||x.id==='only2')render();
+ else if(x.id==='exam'){st.exam=x.value;st.ts=Date.now();saveLocal();later();render()}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go],[data-u],[data-all],[data-s],#now,#bk,#bkx,#bkc,#bki');if(!g)return;
+ if(g.dataset.go){if(location.hash==='#chapters'){location.hash='#time';render()}$('#only').checked=false;timeView();document.getElementById('w'+g.dataset.go)?.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(g.dataset.u){const[k,id]=g.dataset.u.split(':');location.hash='#chapters';render();const d=document.getElementById('d-'+k+'-'+id);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}
+ else if(g.dataset.all){const{s,u}=UIDX[g.dataset.all],v=uDone(s.k,u)!==u.it.length;for(const x of u.it){if(v)st.c[s.k+':'+x[0]]=1;else delete st.c[s.k+':'+x[0]]}st.ts=Date.now();saveLocal();later();const op=[...document.querySelectorAll('details[open]')].map(d=>d.id),y=scrollY;render();op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});scrollTo(0,y)}
+ else if(g.dataset.s){e.preventDefault();if(location.hash!=='#chapters'){location.hash='#chapters';render()}document.getElementById('s-'+g.dataset.s)?.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(g.id==='now'){if(location.hash==='#chapters'){location.hash='#time';render()}document.getElementById('w'+curWeek())?.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(g.id==='bk'){$('#bkp').hidden=!$('#bkp').hidden;$('#bkt').value=btoa(unescape(encodeURIComponent(JSON.stringify({sdv:2,t:st.t,c:st.c,exam:st.exam}))));$('#bkm').textContent=''}
+ else if(g.id==='bkx')$('#bkp').hidden=true;
+ else if(g.id==='bkc'){const t=$('#bkt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$('#bkm').textContent='已複製。到另一台裝置貼上後按「匯入」。',()=>$('#bkm').textContent='請手動全選複製上面的文字。')}
+ else if(g.id==='bki'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bkt').value.trim()))));if(!o||typeof o.t!=='object'||typeof o.c!=='object')throw 0;migSd(o);st.t=o.t;st.c=o.c;if(o.exam)st.exam=o.exam;st.ts=Date.now();saveLocal();later();$('#exam').value=st.exam;render();$('#bkm').textContent='已匯入。'}catch(err){$('#bkm').textContent='備份碼格式不對，沒有變更。'}}});
+addEventListener('hashchange',render);
+$('#exam').value=st.exam;
+let view=null;try{view=JSON.parse(sessionStorage.getItem('pe-view')||'null');sessionStorage.removeItem('pe-view')}catch(e){}
+if(view&&view.tab&&!location.hash)history.replaceState(null,'',view.tab);
+render();
+if(view){(view.open||[]).forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});scrollTo(0,view.y||0)}
+const embTs=(()=>{try{return JSON.parse($('#st').textContent).ts||0}catch(e){return 0}})();
+if(window.claude&&claude.use)claude.use('artifact').then(a=>{if(!a)return;ART=a;syncMsg='已同步到雲端（換裝置打開同一個連結也看得到）';status();if(st.ts>embTs)later()}).catch(()=>{});
+// ===== 網頁版（GitHub Pages、D: 的 html）：跟學習地圖共用 GitHub Gist 雲端同步 =====
+// 同一把金鑰（localStorage studymap-sync-token）、同一個私密 Gist，這份計畫只讀寫自己的檔案 study-plan.json。
+// 每項記修改時間，兩邊取較新的；開同步前的舊資料沒有時間，兩邊取聯集。claude.ai 版擋對外連線，不走這段。
+const GH=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname);
+const GT='studymap-sync-token',GG='studymap-sync-gist',GDESC='學習地圖雲端存檔（study-map-sync）',GFILE='study-plan.json',GMK=LKEY+'-sync';
+const gls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const gJ=v=>JSON.stringify(v);
+if(GH&&/^#sync=/.test(location.hash)){const t=decodeURIComponent(location.hash.slice(6));if(/^[A-Za-z0-9_]{20,}$/.test(t)){gls.set(GT,t);gls.del(GG)}history.replaceState(null,'',location.pathname+location.search+'#time')}
+const gTok=()=>GH?(gls.get(GT)||''):'';
+const gFlat=()=>{const d={};for(const k in st.t)d['t:'+k]=1;for(const k in st.c)d['c:'+k]=1;if(st.exam)d.exam=st.exam;return d};
+const gOK=(k,v)=>k==='exam'?/^\d{4}-\d{2}-\d{2}$/.test(v):/^[tc]:/.test(k)&&v===1;
+const gEq=(a,b)=>{const ka=Object.keys(a);if(ka.length!==Object.keys(b).length)return false;for(const k of ka)if(!(k in b)||gJ(a[k])!==gJ(b[k]))return false;return true};
+let gM=(()=>{try{const o=JSON.parse(gls.get(GMK)||'null');if(o&&o.s&&o.t)return o}catch(e){}return null})();
+if(!gM){gM={s:gFlat(),t:{}};gls.set(GMK,gJ(gM))}
+let gBusy=false,gAgain=false,gTimer=0,gState='',gErr='',gLast=0;
+function gStamp(){const cur=gFlat(),now=Date.now();let ch=false;
+ for(const k in cur)if(!(k in gM.s)||gJ(cur[k])!==gJ(gM.s[k])){gM.t[k]=now;ch=true}
+ for(const k in gM.s)if(!(k in cur)){gM.t[k]=now;ch=true}
+ if(ch){gM.s=cur;gls.set(GMK,gJ(gM))}return ch}
+async function gApi(path,opt={}){const h={Accept:'application/vnd.github+json',Authorization:'Bearer '+gTok()};if(opt.body)h['Content-Type']='application/json';
+ const r=await fetch('https://api.github.com'+path,{cache:'no-store',...opt,headers:h});if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}return r.json()}
+async function gFind(){for(let pg=1;pg<=5;pg++){const l=await gApi(`/gists?per_page=100&page=${pg}`);const g=l.find(x=>x.description===GDESC);if(g)return g.id;if(l.length<100)break}
+ return (await gApi('/gists',{method:'POST',body:gJ({description:GDESC,public:false,files:{'README.md':{content:'土木技師學習地圖的雲端存檔。網頁會自動讀寫，請不要手動修改或刪除。\n'}}})})).id}
+async function gGet(){let gid=gls.get(GG),g;if(!gid){gid=await gFind();gls.set(GG,gid)}
+ try{g=await gApi('/gists/'+gid)}catch(e){if(e.code!==404)throw e;gid=await gFind();gls.set(GG,gid);g=await gApi('/gists/'+gid)}
+ const f=g.files&&g.files[GFILE];if(!f)return{gid,R:null};let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+ try{const o=JSON.parse(txt);if(o&&o.d&&o.t)return{gid,R:o}}catch(e){}return{gid,R:null}}
+function gMerge(L,lt,R){const M={},mt={};
+ for(const k of new Set([...Object.keys(L),...Object.keys(lt),...Object.keys(R.d),...Object.keys(R.t)])){const a=+lt[k]||0,b=+R.t[k]||0;
+  const src=b>a?R.d:a>b?L:!(k in L)?R.d:L;if(k in src&&gOK(k,src[k]))M[k]=src[k];const t=Math.max(a,b);if(t)mt[k]=t}
+ return{M,mt}}
+function gApply(M){const t={},c={};let ex=st.exam;for(const k in M){if(k==='exam')ex=M[k];else if(k[0]==='t')t[k.slice(2)]=1;else c[k.slice(2)]=1}
+ st.t=t;st.c=c;st.exam=ex;st.ts=Date.now();saveLocal();$('#exam').value=st.exam;
+ const op=[...document.querySelectorAll('details[open]')].map(d=>d.id),y=scrollY;render();op.forEach(i=>{const d=document.getElementById(i);if(d)d.open=true});scrollTo(0,y)}
+async function gSync(){clearTimeout(gTimer);gTimer=0;if(!gTok()){gState='';gShow();return}
+ if(gBusy){gAgain=true;return}gBusy=true;gState='busy';gShow();
+ try{gStamp();const{gid,R:R0}=await gGet(),R=R0||{d:{},t:{}};gStamp();
+  const{M,mt}=gMerge(gM.s,gM.t,R),loc=!gEq(M,gM.s),rem=!R0||!gEq(M,R.d)||!gEq(mt,R.t);
+  gM={s:M,t:mt};gls.set(GMK,gJ(gM));if(loc)gApply(M);
+  if(rem)await gApi('/gists/'+gid,{method:'PATCH',body:gJ({files:{[GFILE]:{content:gJ({v:1,app:'study-plan',at:Date.now(),d:M,t:mt})}}})});
+  gLast=Date.now();gState='ok';gErr=''}
+ catch(e){gState='err';gErr=e.code===401?'auth':(e.code===403||e.code===404)?'perm':e.code?'http':'net'}
+ gBusy=false;gShow();if(gAgain){gAgain=false;gSync()}else if(gState==='err'&&gErr!=='auth')gTimer=setTimeout(gSync,60000)}
+const gLater=()=>{if(!gTok())return;if(gStamp()){gState='wait';gShow()}clearTimeout(gTimer);gTimer=setTimeout(gSync,3000)};
+const G_ERR={auth:'雲端同步失敗：金鑰失效，請重新接上',perm:'雲端同步失敗：金鑰沒有 gist 權限',http:'GitHub 暫時有問題，一分鐘後重試',net:'離線，連上網路後會自動同步'};
+function gShow(){if(!GH)return;const on=!!gTok(),hm=d=>d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+ syncMsg=!on?'只存在這個瀏覽器':gState==='busy'?'雲端同步中…':gState==='wait'?'待同步…':gState==='err'?G_ERR[gErr]:gState==='ok'?'已同步到雲端 '+hm(new Date(gLast)):'雲端同步已接上';
+ const el=$('#sync');el.textContent=syncMsg;if(!on||gErr==='auth'){const b=document.createElement('button');b.className='lnk';b.id='gcon';b.textContent='接上雲端同步';el.append(' ',b)}}
+if(GH){
+ const _st=status;status=function(){_st();gShow()};
+ const _later=later;later=function(){_later();gLater()};
+ document.addEventListener('click',e=>{if(e.target.id==='gcon'){const p=$('#gp');p.hidden=!p.hidden;if(!p.hidden)$('#gtk').focus()}
+  else if(e.target.id==='gx')$('#gp').hidden=true;
+  else if(e.target.id==='gon'){(async()=>{const t=$('#gtk').value.trim(),m=$('#gm');
+   if(!/^[A-Za-z0-9_]{20,}$/.test(t)){m.textContent='這看起來不是金鑰，請貼上 ghp_ 開頭的整串字。';return}
+   m.textContent='連線中…';gls.set(GT,t);gls.del(GG);
+   try{gls.set(GG,await gFind())}catch(err){gls.del(GT);m.textContent=err.code===401?'金鑰不對，請再複製一次。':(err.code===403||err.code===404)?'這把金鑰沒有 gist 權限。':'連不上 GitHub，請確認網路後再試。';return}
+   $('#gtk').value='';m.textContent='已接上。';$('#gp').hidden=true;gErr='';gSync()})()}});
+ addEventListener('visibilitychange',()=>{if(!gTok())return;if(document.hidden){if(gTimer||gStamp())gSync()}else gSync()});
+ addEventListener('storage',e=>{if(e.key===GT&&e.newValue){gErr='';gSync()}});
+ gShow();gSync();
+}
+}
+</script>
+</body>
+</html>
